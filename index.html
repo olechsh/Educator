@@ -7,715 +7,730 @@
 <title>Educator • Навчальний простір</title>
 <style>
     :root{
-      --bg: #f4f5f8;
-      --card: #fff;
-      --line: #e2e4e9;
-      --text: #1a1c20;
-      --accent: #3b5bdb;
-      --muted: #687286;
-      --soft: #edf1ff;
-      --ink: #fff;
-      --sidebar: 238px;
-      color-scheme:light}
-      [data-theme=dark]{
-        --bg: #121316;
-        --card: #1c1d22;
-        --line: #303138;
-        --text: #e3e3e3;
-        --accent: #a8c7fa;
-        --muted: #a4a9b8;
-        --ink: #162037;
-        --soft: #27324a;
-        color-scheme:dark}
-        *{
-          box-sizing:border-box}
-          body{
-            margin: 0;
-            background: var(--bg);
-            color: var(--text);
-            font:15px/1.45 Inter,Roboto,"Segoe UI",Arial,sans-serif}
-            button,input,textarea,select{
-              font: inherit;
-              color:inherit}
-              button{
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                gap: 9px;
-                cursor: pointer;
-                border: 0;
-                padding: 0;
-                background: none;
-                text-align: left;
-                font-weight: 550;
-                transition: background .16s,color .16s,transform .16s;
-                min-width:0}
-                button:hover{
-                  color:var(--accent)}
-                  button:active{
-                    transform:scale(.98)}
-                    button:disabled{
-                      opacity: .55;
-                      cursor:wait}
-                      svg{
-                        flex:none}
-                        button:focus-visible,input:focus,textarea:focus,select:focus{
-                          outline: 2px solid var(--accent);
-                          outline-offset:2px}
-                          h1,h2,h3,p{
-                            margin:0}
-                            h1{
-                              font-size: 35px;
-                              letter-spacing: -1.2px;
-                              line-height: 1.24;
-                              margin-top:4px}
-                              h2{
-                                font-size: 20px;
-                                letter-spacing:-.5px}
-                                h3{
-                                  margin: 20px 0;
-                                  white-space:pre-line}
-                                  p{
-                                    margin: 14px 0;
-                                    color:var(--muted)}
-                                    small{
-                                      display: block;
-                                      color: var(--muted);
-                                      font-size: 13px;
-                                      font-weight:400}
-                                      strong{
-                                        font-weight: 600;
-                                        display:block}
-                                        h2,strong,article,p,button,label{
-                                          overflow-wrap:anywhere}
-                                          .row{
-                                            display: flex;
-                                            gap: 12px;
-                                            align-items:center}
-                                            .between{
-                                              justify-content:space-between}
-                                              .grow{
-                                                flex: 1;
-                                                min-width: 0;
-                                                text-align: left;
-                                                justify-content:flex-start}
-                                                .wrap{
-                                                  flex-wrap:wrap}
-                                                  .clip{
-                                                    white-space: nowrap;
-                                                    text-overflow: ellipsis;
-                                                    overflow: hidden;
-                                                    display:block}
-                                                    aside{
-                                                      position: fixed;
-                                                      inset: 0 auto 0 0;
-                                                      width: var(--sidebar);
-                                                      background: var(--card);
-                                                      border-right: 1px solid var(--line);
-                                                      display: flex;
-                                                      flex-direction: column;
-                                                      padding: 31px 18px 20px;
-                                                      overflow:auto}
-                                                      .brand{
-                                                        font-size: 27px;
-                                                        font-weight: 750;
-                                                        letter-spacing: -1px;
-                                                        display: flex;
-                                                        align-items: center;
-                                                        gap: 11px;
-                                                        margin:0 12px 36px}
-                                                        nav,.secondary,.bottom{
-                                                          display: grid;
-                                                          gap:5px}
-                                                          aside button:not(.avatar,.mobileSearch,.grow){
-                                                            padding: 12px 15px;
-                                                            justify-content: flex-start;
-                                                            gap: 14px;
-                                                            border-radius: 13px;
-                                                            color:color-mix(in srgb,var(--text) 76%,var(--muted))}
-                                                            aside button:not(.avatar,.mobileSearch,.grow):hover,.more:hover{
-                                                              background:var(--bg)}
-                                                              aside button.current{
-                                                                background: var(--soft)!important;
-                                                                color: var(--accent)!important;
-                                                                font-weight:650}
-                                                                .secondary{
-                                                                  margin-top: 24px;
-                                                                  padding-top: 23px;
-                                                                  border-top:1px solid var(--line)}
-                                                                  .secondary small{
-                                                                    margin: 0 15px 8px;
-                                                                    text-transform: uppercase;
-                                                                    letter-spacing: 1.25px;
-                                                                    font-size: 11px;
-                                                                    font-weight:650}
-                                                                    .bottom{
-                                                                      margin-top: auto;
-                                                                      padding-top:32px}
-                                                                      .profile{
-                                                                        padding: 19px 4px 0;
-                                                                        border-top: 1px solid var(--line);
-                                                                        margin-top: 10px;
-                                                                        gap:10px}
-                                                                        .profile .grow{
-                                                                          display: block;
-                                                                          font-size:14px}
-                                                                          .profile small{
-                                                                            font-size: 12px;
-                                                                            margin-top:3px}
-                                                                            .mobileSearch{
-                                                                              display:none}
-                                                                              main{
-                                                                                margin-left: var(--sidebar);
-                                                                                padding: 35px clamp(24px,3.5vw,68px) 95px;
-                                                                                max-width:1540px}
-                                                                                header{
-                                                                                  margin-bottom:24px}
-                                                                                  header small{
-                                                                                    font-size:14px}
-                                                                                    header small:first-letter{
-                                                                                      text-transform:uppercase}
-                                                                                      .square,.avatar,.search,.mobileSearch{
-                                                                                        background: var(--card);
-                                                                                        border: 1px solid var(--line);
-                                                                                        width: 44px;
-                                                                                        height: 44px;
-                                                                                        border-radius: 50%;
-                                                                                        flex:none}
-                                                                                        .avatar{
-                                                                                          background: var(--soft);
-                                                                                          color: var(--accent);
-                                                                                          border:none}
-                                                                                          .search{
-                                                                                            width: 200px;
-                                                                                            border-radius: 14px;
-                                                                                            padding: 0 12px;
-                                                                                            color: var(--muted);
-                                                                                            font-weight: 400;
-                                                                                            font-size:14px}
-                                                                                            kbd{
-                                                                                              border: 1px solid var(--line);
-                                                                                              font: 12px inherit;
-                                                                                              font-size: 11px;
-                                                                                              font-family: inherit;
-                                                                                              padding: 2px 6px;
-                                                                                              border-radius: 5px;
-                                                                                              margin-left:auto}
-                                                                                              .primary,.soft,.danger{
-                                                                                                padding: 11px 17px;
-                                                                                                border-radius: 13px;
-                                                                                                font-weight: 600;
-                                                                                                min-height:42px}
-                                                                                                .primary{
-                                                                                                  background: var(--accent);
-                                                                                                  color:var(--ink)}
-                                                                                                  .primary:hover{
-                                                                                                    color: var(--ink);
-                                                                                                    filter:brightness(1.07)}
-                                                                                                    .soft{
-                                                                                                      color: var(--accent);
-                                                                                                      background: var(--soft);
-                                                                                                      font-size:14px}
-                                                                                                      .danger,.error{
-                                                                                                        color:#d94e60}
-                                                                                                        .error:empty{
-                                                                                                          margin:0}
-                                                                                                          .link{
-                                                                                                            font-size: 14px;
-                                                                                                            color: var(--accent);
-                                                                                                            gap: 6px;
-                                                                                                            padding:6px 0}
-                                                                                                            .muted,.check{
-                                                                                                              color: var(--muted);
-                                                                                                              padding:6px}
-                                                                                                              .tabs{
-                                                                                                                display: inline-flex;
-                                                                                                                border-radius: 15px;
-                                                                                                                padding: 4px;
-                                                                                                                background: color-mix(in srgb,var(--line) 73%,transparent);
-                                                                                                                max-width:100%}
-                                                                                                                .tabs button{
-                                                                                                                  height: 36px;
-                                                                                                                  padding: 0 19px;
-                                                                                                                  border-radius: 11px;
-                                                                                                                  font-size: 14px;
-                                                                                                                  color: var(--muted);
-                                                                                                                  gap:8px}
-                                                                                                                  .tabs .active{
-                                                                                                                    background: var(--card);
-                                                                                                                    color: var(--accent);
-                                                                                                                    box-shadow:0 2px 5px #15255312}
-                                                                                                                    main>.tabs{
-                                                                                                                      margin-bottom:23px}
-                                                                                                                      .stats{
-                                                                                                                        display: grid;
-                                                                                                                        grid-template-columns: repeat(3,minmax(0,1fr));
-                                                                                                                        gap: 20px;
-                                                                                                                        margin-bottom:22px}
-                                                                                                                        .stat,section,footer{
-                                                                                                                          border-radius: 22px;
-                                                                                                                          background: var(--card);
-                                                                                                                          border: 1px solid var(--line);
-                                                                                                                          box-shadow:0 3px 8px #17295203}
-                                                                                                                          .stat{
-                                                                                                                            padding: 18px 7% 18px 8%;
-                                                                                                                            justify-content: space-between;
-                                                                                                                            min-height: 137px;
-                                                                                                                            position: relative;
-                                                                                                                            gap: 2px;
-                                                                                                                            overflow:hidden}
-                                                                                                                            .stat:hover,section:has(.item:hover){
-                                                                                                                              border-color:color-mix(in srgb,var(--accent) 24%,var(--line))}
-                                                                                                                              .stat small{
-                                                                                                                                font-size: 15px;
-                                                                                                                                font-weight: 500;
-                                                                                                                                line-height: 1.3;
-                                                                                                                                max-width:155px}
-                                                                                                                                .stat b{
-                                                                                                                                  display: block;
-                                                                                                                                  font-size: 37px;
-                                                                                                                                  line-height: 1.15;
-                                                                                                                                  letter-spacing: -1px;
-                                                                                                                                  margin-top:9px}
-                                                                                                                                  .art{
-                                                                                                                                    width: 43%;
-                                                                                                                                    max-width: 142px;
-                                                                                                                                    overflow:visible}
-                                                                                                                                    .grid{
-                                                                                                                                      display: grid;
-                                                                                                                                      grid-template-columns: minmax(0,1.14fr) minmax(0,1fr);
-                                                                                                                                      gap:22px}
-                                                                                                                                      .row+.grid,section+.grid,.link+section{
-                                                                                                                                        margin-top:20px}
-                                                                                                                                        section{
-                                                                                                                                          padding: 21px 24px 13px;
-                                                                                                                                          min-width:0}
-                                                                                                                                          section>.row,section>.tabs,section>button:not(.item,.more,.link){
-                                                                                                                                            margin-bottom:10px}
-                                                                                                                                            section>.tabs button{
-                                                                                                                                              padding:0 10px}
-                                                                                                                                              .heading{
-                                                                                                                                                margin-bottom: 6px!important;
-                                                                                                                                                min-height:33px}
-                                                                                                                                                .heading .link{
-                                                                                                                                                  flex:none}
-                                                                                                                                                  .item{
-                                                                                                                                                    display: flex;
-                                                                                                                                                    width: 100%;
-                                                                                                                                                    align-items: center;
-                                                                                                                                                    justify-content: flex-start;
-                                                                                                                                                    gap: 13px;
-                                                                                                                                                    padding: 13px 0;
-                                                                                                                                                    min-height:74px}
-                                                                                                                                                    .item+.item,.more+.more{
-                                                                                                                                                      border-top:1px solid color-mix(in srgb,var(--line) 78%,transparent)}
-                                                                                                                                                      .item small{
-                                                                                                                                                        margin-top: 4px;
-                                                                                                                                                        font-size:13px}
-                                                                                                                                                        .item>small{
-                                                                                                                                                          flex:none}
-                                                                                                                                                          .item .grow{
-                                                                                                                                                            min-width:0}
-                                                                                                                                                            .item .grow.row{
-                                                                                                                                                              justify-content:space-between}
-                                                                                                                                                              .tile{
-                                                                                                                                                                width: 44px;
-                                                                                                                                                                height: 44px;
-                                                                                                                                                                color: var(--tone);
-                                                                                                                                                                background: color-mix(in srgb,var(--tone) 13%,var(--card));
-                                                                                                                                                                display: inline-grid;
-                                                                                                                                                                place-items: center;
-                                                                                                                                                                border-radius: 14px;
-                                                                                                                                                                flex:none}
-                                                                                                                                                                [data-theme=dark] .tile{
-                                                                                                                                                                  color:color-mix(in srgb,var(--tone) 60%,white)}
-                                                                                                                                                                  .badge,.due{
-                                                                                                                                                                    font-size: 13px;
-                                                                                                                                                                    white-space: nowrap;
-                                                                                                                                                                    font-weight: 600;
-                                                                                                                                                                    color: var(--accent);
-                                                                                                                                                                    background: var(--soft);
-                                                                                                                                                                    border-radius: 10px;
-                                                                                                                                                                    padding:5px 11px}
-                                                                                                                                                                    .due{
-                                                                                                                                                                      color: var(--muted);
-                                                                                                                                                                      background: var(--bg);
-                                                                                                                                                                      font-weight: 500;
-                                                                                                                                                                      font-size:12px}
-                                                                                                                                                                      .red,.bad{
-                                                                                                                                                                        background: #ffecee!important;
-                                                                                                                                                                        color:#c73a50}
-                                                                                                                                                                        .orange{
-                                                                                                                                                                          background: #fff2df;
-                                                                                                                                                                          color:#b25b11}
-                                                                                                                                                                          .good{
-                                                                                                                                                                            background: #daf9ed!important;
-                                                                                                                                                                            color:#137354}
-                                                                                                                                                                            .check{
-                                                                                                                                                                              padding: 0;
-                                                                                                                                                                              color:color-mix(in srgb,var(--muted) 55%,var(--card))}
-                                                                                                                                                                              .done strong{
-                                                                                                                                                                                text-decoration: line-through;
-                                                                                                                                                                                color:var(--muted)}
-                                                                                                                                                                                .done .check{
-                                                                                                                                                                                  color:var(--accent)}
-                                                                                                                                                                                  i{
-                                                                                                                                                                                    display: inline-block;
-                                                                                                                                                                                    width: 7px;
-                                                                                                                                                                                    height: 7px;
-                                                                                                                                                                                    border-radius: 50%;
-                                                                                                                                                                                    margin-right: 7px;
-                                                                                                                                                                                    vertical-align:2px}
-                                                                                                                                                                                    .more{
-                                                                                                                                                                                      width: 100%;
-                                                                                                                                                                                      padding: 13px 0;
-                                                                                                                                                                                      justify-content: flex-start;
-                                                                                                                                                                                      gap:12px}
-                                                                                                                                                                                      .more svg{
-                                                                                                                                                                                        color:var(--muted)}
-                                                                                                                                                                                        .more svg:last-child{
-                                                                                                                                                                                          margin-left:auto}
-                                                                                                                                                                                          .blank{
-                                                                                                                                                                                            text-align: center;
-                                                                                                                                                                                            padding:26px 0}
-                                                                                                                                                                                            progress{
-                                                                                                                                                                                              display: block;
-                                                                                                                                                                                              width: 100%;
-                                                                                                                                                                                              height: 8px;
-                                                                                                                                                                                              accent-color: var(--accent);
-                                                                                                                                                                                              margin: 8px 0 12px;
-                                                                                                                                                                                              border: none;
-                                                                                                                                                                                              border-radius: 8px;
-                                                                                                                                                                                              overflow:hidden}
-                                                                                                                                                                                              progress::-webkit-progress-bar{
-                                                                                                                                                                                                background:var(--bg)}
-                                                                                                                                                                                                progress::-webkit-progress-value{
-                                                                                                                                                                                                  background:var(--accent)}
-                                                                                                                                                                                                  footer{
-                                                                                                                                                                                                    position: fixed;
-                                                                                                                                                                                                    bottom: 15px;
-                                                                                                                                                                                                    left: calc(var(--sidebar) + 4%);
-                                                                                                                                                                                                    right: 4%;
-                                                                                                                                                                                                    padding: 17px;
-                                                                                                                                                                                                    display: flex;
-                                                                                                                                                                                                    align-items: center;
-                                                                                                                                                                                                    justify-content: center;
-                                                                                                                                                                                                    gap: 12px;
-                                                                                                                                                                                                    box-shadow:0 4px 30px #19244615}
-                                                                                                                                                                                                    footer b{
-                                                                                                                                                                                                      color: var(--accent);
-                                                                                                                                                                                                      font-size:20px}
-                                                                                                                                                                                                      dialog{
-                                                                                                                                                                                                        background: var(--card);
-                                                                                                                                                                                                        color: var(--text);
-                                                                                                                                                                                                        border: none;
-                                                                                                                                                                                                        border-radius: 23px;
-                                                                                                                                                                                                        padding: 25px;
-                                                                                                                                                                                                        width: min(94vw,550px);
-                                                                                                                                                                                                        max-height: 89dvh;
-                                                                                                                                                                                                        box-shadow:0 16px 60px #10193426}
-                                                                                                                                                                                                        dialog::backdrop{
-                                                                                                                                                                                                          background: #11182760;
-                                                                                                                                                                                                          backdrop-filter:blur(5px)}
-                                                                                                                                                                                                          body:has(dialog[open]){
-                                                                                                                                                                                                            overflow:hidden}
-                                                                                                                                                                                                            dialog .square{
-                                                                                                                                                                                                              width: 34px;
-                                                                                                                                                                                                              height:34px}
-                                                                                                                                                                                                              dialog>.row:first-child{
-                                                                                                                                                                                                                margin-bottom:14px}
-                                                                                                                                                                                                                input,textarea,select,fieldset,.answer{
-                                                                                                                                                                                                                  border: 1px solid var(--line);
-                                                                                                                                                                                                                  border-radius: 12px;
-                                                                                                                                                                                                                  padding: 11px;
-                                                                                                                                                                                                                  background: var(--bg);
-                                                                                                                                                                                                                  width: 100%;
-                                                                                                                                                                                                                  min-width: 0;
-                                                                                                                                                                                                                  margin-top: 6px;
-                                                                                                                                                                                                                  font-weight:400}
-                                                                                                                                                                                                                  input[type=checkbox],input[type=radio]{
-                                                                                                                                                                                                                    width: 18px;
-                                                                                                                                                                                                                    height: 18px;
-                                                                                                                                                                                                                    flex: none;
-                                                                                                                                                                                                                    accent-color: var(--accent);
-                                                                                                                                                                                                                    margin:0}
-                                                                                                                                                                                                                    textarea{
-                                                                                                                                                                                                                      resize:vertical}
-                                                                                                                                                                                                                      label{
-                                                                                                                                                                                                                        display: block;
-                                                                                                                                                                                                                        margin: 15px 0;
-                                                                                                                                                                                                                        font-size: 14px;
-                                                                                                                                                                                                                        font-weight:550}
-                                                                                                                                                                                                                        .symbols{
-                                                                                                                                                                                                                          display: flex;
-                                                                                                                                                                                                                          gap: 8px;
-                                                                                                                                                                                                                          flex-wrap:wrap}
-                                                                                                                                                                                                                          .symbols label{
-                                                                                                                                                                                                                            margin: 0;
-                                                                                                                                                                                                                            cursor: pointer;
-                                                                                                                                                                                                                            position:relative}
-                                                                                                                                                                                                                            .symbols input{
-                                                                                                                                                                                                                              position: absolute;
-                                                                                                                                                                                                                              opacity:0}
-                                                                                                                                                                                                                              .symbols input:checked+.tile,.symbols input:focus+.tile{
-                                                                                                                                                                                                                                outline:2px solid var(--accent)}
-                                                                                                                                                                                                                                fieldset{
-                                                                                                                                                                                                                                  margin: 12px 0;
-                                                                                                                                                                                                                                  background:var(--card)}
-                                                                                                                                                                                                                                  .reader{
-                                                                                                                                                                                                                                    max-width: 760px;
-                                                                                                                                                                                                                                    margin:auto}
-                                                                                                                                                                                                                                    .reader h2{
-                                                                                                                                                                                                                                      font-size: 28px;
-                                                                                                                                                                                                                                      margin-top:28px}
-                                                                                                                                                                                                                                      article{
-                                                                                                                                                                                                                                        white-space: pre-wrap;
-                                                                                                                                                                                                                                        font-size: 18px;
-                                                                                                                                                                                                                                        line-height: 1.85;
-                                                                                                                                                                                                                                        margin:20px auto}
-                                                                                                                                                                                                                                        .reader article{
-                                                                                                                                                                                                                                          font-family: Georgia,serif;
-                                                                                                                                                                                                                                          font-size:21px}
-                                                                                                                                                                                                                                          output:not(:empty){
-                                                                                                                                                                                                                                            position: fixed;
-                                                                                                                                                                                                                                            left: 50%;
-                                                                                                                                                                                                                                            bottom: 100px;
-                                                                                                                                                                                                                                            transform: translateX(-50%);
-                                                                                                                                                                                                                                            background: var(--text);
-                                                                                                                                                                                                                                            color: var(--card);
-                                                                                                                                                                                                                                            border-radius: 16px;
-                                                                                                                                                                                                                                            box-shadow: 0 4px 10px #0001;
-                                                                                                                                                                                                                                            padding: 14px 22px;
-                                                                                                                                                                                                                                            z-index: 6;
-                                                                                                                                                                                                                                            width: max-content;
-                                                                                                                                                                                                                                            max-width:90%}
-                                                                                                                                                                                                                                            @media(min-width:1780px){
-                                                                                                                                                                                                                                              main{
-                                                                                                                                                                                                                                                margin-inline: auto;
-                                                                                                                                                                                                                                                padding-left: calc(var(--sidebar) + 20px);
-                                                                                                                                                                                                                                                max-width:1740px}
-                                                                                                                                                                                                                                              }
-                                                                                                                                                                                                                                              @media(max-width:1190px){
-                                                                                                                                                                                                                                                :root{
-                                                                                                                                                                                                                                                  --sidebar:202px}
-                                                                                                                                                                                                                                                  aside{
-                                                                                                                                                                                                                                                    padding:25px 10px}
-                                                                                                                                                                                                                                                    .profile .grow{
-                                                                                                                                                                                                                                                      font-size:12px}
-                                                                                                                                                                                                                                                      section{
-                                                                                                                                                                                                                                                        padding:16px}
-                                                                                                                                                                                                                                                        .grid,.stats{
-                                                                                                                                                                                                                                                          gap:14px}
-                                                                                                                                                                                                                                                          .item{
-                                                                                                                                                                                                                                                            gap:10px}
-                                                                                                                                                                                                                                                            .stat{
-                                                                                                                                                                                                                                                              min-height:120px}
-                                                                                                                                                                                                                                                              .stat small{
-                                                                                                                                                                                                                                                                font-size:14px}
-                                                                                                                                                                                                                                                                .item strong{
-                                                                                                                                                                                                                                                                  font-size:14px}
-                                                                                                                                                                                                                                                                }
-                                                                                                                                                                                                                                                                @media(max-width:1000px){
-                                                                                                                                                                                                                                                                  :root{
-                                                                                                                                                                                                                                                                    --sidebar:0px}
-                                                                                                                                                                                                                                                                    main{
-                                                                                                                                                                                                                                                                      padding:26px 3.5% 180px}
-                                                                                                                                                                                                                                                                      aside{
-                                                                                                                                                                                                                                                                        z-index: 3;
-                                                                                                                                                                                                                                                                        inset: auto 0 calc(12px + env(safe-area-inset-bottom));
-                                                                                                                                                                                                                                                                        flex-direction: row;
-                                                                                                                                                                                                                                                                        justify-content: center;
-                                                                                                                                                                                                                                                                        gap: 9px;
-                                                                                                                                                                                                                                                                        align-items: center;
-                                                                                                                                                                                                                                                                        background: none;
-                                                                                                                                                                                                                                                                        border: none;
-                                                                                                                                                                                                                                                                        padding: 0 12px;
-                                                                                                                                                                                                                                                                        width: 100%;
-                                                                                                                                                                                                                                                                        overflow: visible;
-                                                                                                                                                                                                                                                                        pointer-events:none}
-                                                                                                                                                                                                                                                                        .brand,.secondary,.bottom,.search{
-                                                                                                                                                                                                                                                                          display:none}
-                                                                                                                                                                                                                                                                          nav,.mobileSearch{
-                                                                                                                                                                                                                                                                            display: flex;
-                                                                                                                                                                                                                                                                            align-items: center;
-                                                                                                                                                                                                                                                                            pointer-events: auto;
-                                                                                                                                                                                                                                                                            background: color-mix(in srgb,var(--card) 84%,transparent);
-                                                                                                                                                                                                                                                                            border: 1px solid var(--line);
-                                                                                                                                                                                                                                                                            box-shadow: 0 6px 30px #15234620;
-                                                                                                                                                                                                                                                                            backdrop-filter: blur(20px);
-                                                                                                                                                                                                                                                                            border-radius:32px}
-                                                                                                                                                                                                                                                                            nav{
-                                                                                                                                                                                                                                                                              flex: 1;
-                                                                                                                                                                                                                                                                              max-width: 490px;
-                                                                                                                                                                                                                                                                              padding: 5px;
-                                                                                                                                                                                                                                                                              gap:0}
-                                                                                                                                                                                                                                                                              aside nav button:not(.avatar,.mobileSearch,.grow){
-                                                                                                                                                                                                                                                                                flex: 1;
-                                                                                                                                                                                                                                                                                gap: 3px;
-                                                                                                                                                                                                                                                                                flex-direction: column;
-                                                                                                                                                                                                                                                                                font-size: 10px;
-                                                                                                                                                                                                                                                                                padding: 6px 0;
-                                                                                                                                                                                                                                                                                border-radius:24px}
-                                                                                                                                                                                                                                                                                .mobileSearch{
-                                                                                                                                                                                                                                                                                  height: 56px;
-                                                                                                                                                                                                                                                                                  width:56px}
-                                                                                                                                                                                                                                                                                  footer{
-                                                                                                                                                                                                                                                                                    bottom:calc(90px + env(safe-area-inset-bottom))}
-                                                                                                                                                                                                                                                                                  }
-                                                                                                                                                                                                                                                                                  @media(max-width:740px){
-                                                                                                                                                                                                                                                                                    main{
-                                                                                                                                                                                                                                                                                      padding:22px 15px 170px}
-                                                                                                                                                                                                                                                                                      header.row{
-                                                                                                                                                                                                                                                                                        gap: 7px;
-                                                                                                                                                                                                                                                                                        margin-bottom:18px}
-                                                                                                                                                                                                                                                                                        header small{
-                                                                                                                                                                                                                                                                                          font-size:12px}
-                                                                                                                                                                                                                                                                                          h1{
-                                                                                                                                                                                                                                                                                            font-size: 26px;
-                                                                                                                                                                                                                                                                                            line-height:1.2}
-                                                                                                                                                                                                                                                                                            header .primary span{
-                                                                                                                                                                                                                                                                                              display:none}
-                                                                                                                                                                                                                                                                                              header .primary,.square,.avatar{
-                                                                                                                                                                                                                                                                                                width: 37px;
-                                                                                                                                                                                                                                                                                                height: 37px;
-                                                                                                                                                                                                                                                                                                min-height: 37px;
-                                                                                                                                                                                                                                                                                                border-radius: 50%;
-                                                                                                                                                                                                                                                                                                padding: 0;
-                                                                                                                                                                                                                                                                                                flex:none}
-                                                                                                                                                                                                                                                                                                main>.tabs{
-                                                                                                                                                                                                                                                                                                  width: 100%;
-                                                                                                                                                                                                                                                                                                  margin-bottom:15px}
-                                                                                                                                                                                                                                                                                                  .tabs button{
-                                                                                                                                                                                                                                                                                                    flex: 1;
-                                                                                                                                                                                                                                                                                                    padding: 0 10px;
-                                                                                                                                                                                                                                                                                                    font-size:13px}
-                                                                                                                                                                                                                                                                                                    .grid{
-                                                                                                                                                                                                                                                                                                      grid-template-columns: minmax(0,1fr);
-                                                                                                                                                                                                                                                                                                      gap:15px}
-                                                                                                                                                                                                                                                                                                      .stats{
-                                                                                                                                                                                                                                                                                                        gap: 8px;
-                                                                                                                                                                                                                                                                                                        margin-bottom:15px}
-                                                                                                                                                                                                                                                                                                        .stat{
-                                                                                                                                                                                                                                                                                                          min-height: 118px;
-                                                                                                                                                                                                                                                                                                          padding: 13px 10px;
-                                                                                                                                                                                                                                                                                                          align-items: start;
-                                                                                                                                                                                                                                                                                                          border-radius:18px}
-                                                                                                                                                                                                                                                                                                          .stat small{
-                                                                                                                                                                                                                                                                                                            font-size: 12px;
-                                                                                                                                                                                                                                                                                                            min-height:32px}
-                                                                                                                                                                                                                                                                                                            .stat b{
-                                                                                                                                                                                                                                                                                                              font-size: 29px;
-                                                                                                                                                                                                                                                                                                              margin-top:3px}
-                                                                                                                                                                                                                                                                                                              .art{
-                                                                                                                                                                                                                                                                                                                position: absolute;
-                                                                                                                                                                                                                                                                                                                bottom: 4px;
-                                                                                                                                                                                                                                                                                                                width: 53%;
-                                                                                                                                                                                                                                                                                                                right: 4px;
-                                                                                                                                                                                                                                                                                                                max-width:72px}
-                                                                                                                                                                                                                                                                                                                h2{
-                                                                                                                                                                                                                                                                                                                  font-size:18px}
-                                                                                                                                                                                                                                                                                                                  .item small{
-                                                                                                                                                                                                                                                                                                                    font-size:12px}
-                                                                                                                                                                                                                                                                                                                    .badge,.due{
-                                                                                                                                                                                                                                                                                                                      padding: 5px 8px;
-                                                                                                                                                                                                                                                                                                                      font-size:12px}
-                                                                                                                                                                                                                                                                                                                      .tile{
-                                                                                                                                                                                                                                                                                                                        width: 39px;
-                                                                                                                                                                                                                                                                                                                        height: 39px;
-                                                                                                                                                                                                                                                                                                                        border-radius:12px}
-                                                                                                                                                                                                                                                                                                                        .item{
-                                                                                                                                                                                                                                                                                                                          min-height: 68px;
-                                                                                                                                                                                                                                                                                                                          padding:11px 0}
-                                                                                                                                                                                                                                                                                                                          footer{
-                                                                                                                                                                                                                                                                                                                            padding: 12px;
-                                                                                                                                                                                                                                                                                                                            gap: 7px;
-                                                                                                                                                                                                                                                                                                                            font-size:13px}
-                                                                                                                                                                                                                                                                                                                            footer b{
-                                                                                                                                                                                                                                                                                                                              font-size:16px}
-                                                                                                                                                                                                                                                                                                                              dialog{
-                                                                                                                                                                                                                                                                                                                                padding:18px}
-                                                                                                                                                                                                                                                                                                                                input,textarea,select{
-                                                                                                                                                                                                                                                                                                                                  font-size:16px}
-                                                                                                                                                                                                                                                                                                                                  .reader h2{
-                                                                                                                                                                                                                                                                                                                                    font-size:23px}
-                                                                                                                                                                                                                                                                                                                                    .reader article{
-                                                                                                                                                                                                                                                                                                                                      font-size:19px}
-                                                                                                                                                                                                                                                                                                                                    }
-                                                                                                                                                                                                                                                                                                                                    @media(max-width:380px){
-                                                                                                                                                                                                                                                                                                                                      .stat small{
-                                                                                                                                                                                                                                                                                                                                        font-size:11px}
-                                                                                                                                                                                                                                                                                                                                        .stat b{
-                                                                                                                                                                                                                                                                                                                                          font-size:24px}
-                                                                                                                                                                                                                                                                                                                                          .stat{
-                                                                                                                                                                                                                                                                                                                                            padding:11px 7px}
-                                                                                                                                                                                                                                                                                                                                            .art{
-                                                                                                                                                                                                                                                                                                                                              width:45%}
-                                                                                                                                                                                                                                                                                                                                              aside{
-                                                                                                                                                                                                                                                                                                                                                padding: 0 6px;
-                                                                                                                                                                                                                                                                                                                                                gap:5px}
-                                                                                                                                                                                                                                                                                                                                                aside nav button:not(.avatar,.mobileSearch,.grow){
-                                                                                                                                                                                                                                                                                                                                                  font-size:9px}
-                                                                                                                                                                                                                                                                                                                                                  .mobileSearch{
-                                                                                                                                                                                                                                                                                                                                                    width: 46px;
-                                                                                                                                                                                                                                                                                                                                                    height:46px}
-                                                                                                                                                                                                                                                                                                                                                    main{
-                                                                                                                                                                                                                                                                                                                                                      padding-inline:10px}
-                                                                                                                                                                                                                                                                                                                                                      .tabs button{
-                                                                                                                                                                                                                                                                                                                                                        padding-inline:6px}
-                                                                                                                                                                                                                                                                                                                                                        section{
-                                                                                                                                                                                                                                                                                                                                                          padding:13px}
-                                                                                                                                                                                                                                                                                                                                                          .item{
-                                                                                                                                                                                                                                                                                                                                                            gap:7px}
-                                                                                                                                                                                                                                                                                                                                                          }
-                                                                                                                                                                                                                                                                                                                                                          .notice{
-                                                                                                                                                                                                                                                                                                                                                            position: sticky;
-                                                                                                                                                                                                                                                                                                                                                            top: 0;
-                                                                                                                                                                                                                                                                                                                                                            z-index: 1;
-                                                                                                                                                                                                                                                                                                                                                            background: var(--soft);
-                                                                                                                                                                                                                                                                                                                                                            color: var(--accent);
-                                                                                                                                                                                                                                                                                                                                                            padding: 12px;
-                                                                                                                                                                                                                                                                                                                                                            border-radius:12px}
-                                                                                                                                                                                                                                                                                                                                                            [hidden]{
-                                                                                                                                                                                                                                                                                                                                                              display:none!important}
-                                                                                                                                                                                                                                                                                                                                                              main.welcome{
-                                                                                                                                                                                                                                                                                                                                                                margin: 0;
-                                                                                                                                                                                                                                                                                                                                                                max-width: none;
-                                                                                                                                                                                                                                                                                                                                                                min-height: 100vh;
-                                                                                                                                                                                                                                                                                                                                                                min-height: 100dvh;
-                                                                                                                                                                                                                                                                                                                                                                display: grid;
-                                                                                                                                                                                                                                                                                                                                                                place-items: center;
-                                                                                                                                                                                                                                                                                                                                                                padding: 24px;
-                                                                                                                                                                                                                                                                                                                                                                background:var(--card)}
-                                                                                                                                                                                                                                                                                                                                                                .welcome>div{
-                                                                                                                                                                                                                                                                                                                                                                  width: min(100%,320px);
-                                                                                                                                                                                                                                                                                                                                                                  text-align:center}
-                                                                                                                                                                                                                                                                                                                                                                  .welcome h1{
-                                                                                                                                                                                                                                                                                                                                                                    font-size: 36px;
-                                                                                                                                                                                                                                                                                                                                                                    letter-spacing: -1.5px;
-                                                                                                                                                                                                                                                                                                                                                                    display: flex;
-                                                                                                                                                                                                                                                                                                                                                                    align-items: center;
-                                                                                                                                                                                                                                                                                                                                                                    justify-content: center;
-                                                                                                                                                                                                                                                                                                                                                                    gap: 12px;
-                                                                                                                                                                                                                                                                                                                                                                    margin:0 0 10px}
-                                                                                                                                                                                                                                                                                                                                                                    .welcome p{
-                                                                                                                                                                                                                                                                                                                                                                      margin: 0 0 28px;
-                                                                                                                                                                                                                                                                                                                                                                      color:var(--muted)}
-                                                                                                                                                                                                                                                                                                                                                                      .welcome button{
-                                                                                                                                                                                                                                                                                                                                                                        width: 100%;
-                                                                                                                                                                                                                                                                                                                                                                        min-height: 48px;
-                                                                                                                                                                                                                                                                                                                                                                        margin: 5px 0;
-                                                                                                                                                                                                                                                                                                                                                                        font-size:16px}
-                                                                                                                                                                                                                                                                                                                                                                        .emblem{
-                                                                                                                                                                                                                                                                                                                                                                          display: inline-grid;
-                                                                                                                                                                                                                                                                                                                                                                          place-items: center;
-                                                                                                                                                                                                                                                                                                                                                                          background: var(--accent);
-                                                                                                                                                                                                                                                                                                                                                                          color: var(--ink);
-                                                                                                                                                                                                                                                                                                                                                                          width: 1.35em;
-                                                                                                                                                                                                                                                                                                                                                                          height: 1.35em;
-                                                                                                                                                                                                                                                                                                                                                                          border-radius:30%}
-                                                                                                                                                                                                                                                                                                                                                                          button:focus-visible{
-                                                                                                                                                                                                                                                                                                                                                                            outline: 3px solid var(--accent);
-                                                                                                                                                                                                                                                                                                                                                                            outline-offset:3px}
+    --bg: #f4f5f8;
+    --card: #fff;
+    --line: #e2e4e9;
+    --text: #1a1c20;
+    --accent: #3b5bdb;
+    --muted: #687286;
+    --soft: #edf1ff;
+    --ink: #fff;
+    --sidebar: 238px;
+    color-scheme:light}
+    [data-theme=dark]{
+    --bg: #121316;
+    --card: #1c1d22;
+    --line: #303138;
+    --text: #e3e3e3;
+    --accent: #a8c7fa;
+    --muted: #a4a9b8;
+    --ink: #162037;
+    --soft: #27324a;
+    color-scheme:dark}
+    *{
+    box-sizing:border-box}
+    body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font:15px/1.45 Inter,Roboto,"Segoe UI",Arial,sans-serif}
+    button,input,textarea,select{
+    font: inherit;
+    color:inherit}
+    button{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+    background: none;
+    text-align: left;
+    font-weight: 550;
+    transition: background .16s,color .16s,transform .16s;
+    min-width:0}
+    button:hover{
+    color:var(--accent-text,var(--accent))}
+    button:active{
+    transform:scale(.98)}
+    button:disabled{
+    opacity: .55;
+    cursor:wait}
+    svg{
+    flex:none}
+    button:focus-visible,input:focus,textarea:focus,select:focus{
+    outline: 2px solid var(--accent);
+    outline-offset:2px}
+    h1,h2,h3,p{
+    margin:0}
+    h1{
+    font-size: 35px;
+    letter-spacing: -1.2px;
+    line-height: 1.24;
+    margin-top:4px}
+    h2{
+    font-size: 20px;
+    letter-spacing:-.5px}
+    h3{
+    margin: 20px 0;
+    white-space:pre-line}
+    p{
+    margin: 14px 0;
+    color:var(--muted)}
+    small{
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight:400}
+    strong{
+    font-weight: 600;
+    display:block}
+    h2,strong,article,p,button,label{
+    overflow-wrap:anywhere}
+    .row{
+    display: flex;
+    gap: 12px;
+    align-items:center}
+    .between{
+    justify-content:space-between}
+    .grow{
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    justify-content:flex-start}
+    .wrap{
+    flex-wrap:wrap}
+    .clip{
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    display:block}
+    aside{
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--sidebar);
+    background: var(--card);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    padding: 31px 18px 20px;
+    overflow:auto}
+    .brand{
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin:0 12px 36px}
+    nav,.secondary,.bottom{
+    display: grid;
+    gap:5px}
+    aside button:not(.avatar,.mobileSearch,.grow){
+    padding: 12px 15px;
+    justify-content: flex-start;
+    gap: 14px;
+    border-radius: 13px;
+    color:color-mix(in srgb,var(--text) 76%,var(--muted))}
+    aside button:not(.avatar,.mobileSearch,.grow):hover,.more:hover{
+    background:var(--bg)}
+    aside button.current{
+    background: var(--soft)!important;
+    color:var(--accent-text,var(--accent))!important;
+    font-weight:650}
+    .secondary{
+    margin-top: 24px;
+    padding-top: 23px;
+    border-top:1px solid var(--line)}
+    .secondary small{
+    margin: 0 15px 8px;
+    text-transform: uppercase;
+    letter-spacing: 1.25px;
+    font-size: 11px;
+    font-weight:650}
+    .bottom{
+    margin-top: auto;
+    padding-top:32px}
+    .profile{
+    padding: 19px 4px 0;
+    border-top: 1px solid var(--line);
+    margin-top: 10px;
+    gap:10px}
+    .profile .grow{
+    display: block;
+    font-size:14px}
+    .profile small{
+    font-size: 12px;
+    margin-top:3px}
+    .mobileSearch{
+    display:none}
+    main{
+    margin-left: var(--sidebar);
+    padding: 35px clamp(24px,3.5vw,68px) 95px;
+    max-width:1540px}
+    header{
+    margin-bottom:24px}
+    header small{
+    font-size:14px}
+    header small:first-letter{
+    text-transform:uppercase}
+    .square,.avatar,.search,.mobileSearch{
+    background: var(--card);
+    border: 1px solid var(--line);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    flex:none}
+    .avatar{
+    background: var(--soft);
+    color:var(--accent-text,var(--accent));
+    border:none}
+    .search{
+    width: 200px;
+    border-radius: 14px;
+    padding: 0 12px;
+    color: var(--muted);
+    font-weight: 400;
+    font-size:14px}
+    kbd{
+    border: 1px solid var(--line);
+    font: 12px inherit;
+    font-size: 11px;
+    font-family: inherit;
+    padding: 2px 6px;
+    border-radius: 5px;
+    margin-left:auto}
+    .primary,.soft,.danger{
+    padding: 11px 17px;
+    border-radius: 13px;
+    font-weight: 600;
+    min-height:42px}
+    .primary{
+    background: var(--accent);
+    color:var(--ink)}
+    .primary:hover{
+    color: var(--ink);
+    filter:brightness(1.07)}
+    .soft{
+    color:var(--accent-text,var(--accent));
+    background: var(--soft);
+    font-size:14px}
+    .danger,.error{
+    color:#d94e60}
+    .error:empty{
+    margin:0}
+    .link{
+    font-size: 14px;
+    color:var(--accent-text,var(--accent));
+    gap: 6px;
+    padding:6px 0}
+    .muted,.check{
+    color: var(--muted);
+    padding:6px}
+    .tabs{
+    display: inline-flex;
+    border-radius: 15px;
+    padding: 4px;
+    background: color-mix(in srgb,var(--line) 73%,transparent);
+    max-width:100%}
+    .tabs button{
+    height: 36px;
+    padding: 0 19px;
+    border-radius: 11px;
+    font-size: 14px;
+    color: var(--muted);
+    gap:8px}
+    .tabs .active{
+    background: var(--card);
+    color:var(--accent-text,var(--accent));
+    box-shadow:0 2px 5px #15255312}
+    main>.tabs{
+    margin-bottom:23px}
+    .stats{
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 20px;
+    margin-bottom:22px}
+    .stat,section,footer{
+    border-radius: 22px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow:0 3px 8px #17295203}
+    .stat{
+    padding: 18px 7% 18px 8%;
+    justify-content: space-between;
+    min-height: 137px;
+    position: relative;
+    gap: 2px;
+    overflow:hidden}
+    .stat:hover,section:has(.item:hover){
+    border-color:color-mix(in srgb,var(--accent) 24%,var(--line))}
+    .stat small{
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+    max-width:155px}
+    .stat b{
+    display: block;
+    font-size: 37px;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-top:9px}
+    .art{
+    width: 43%;
+    max-width: 142px;
+    overflow:visible}
+    .grid{
+    display: grid;
+    grid-template-columns: minmax(0,1.14fr) minmax(0,1fr);
+    gap:22px}
+    .row+.grid,section+.grid,.link+section{
+    margin-top:20px}
+    section{
+    padding: 21px 24px 13px;
+    min-width:0}
+    section>.row,section>.tabs,section>button:not(.item,.more,.link){
+    margin-bottom:10px}
+    section>.tabs button{
+    padding:0 10px}
+    .heading{
+    margin-bottom: 6px!important;
+    min-height:33px}
+    .heading .link{
+    flex:none}
+    .item{
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 13px;
+    padding: 13px 0;
+    min-height:74px}
+    .item+.item,.more+.more{
+    border-top:1px solid color-mix(in srgb,var(--line) 78%,transparent)}
+    .item small{
+    margin-top: 4px;
+    font-size:13px}
+    .item>small{
+    flex:none}
+    .item .grow{
+    min-width:0}
+    .item .grow.row{
+    justify-content:space-between}
+    .tile{
+    width: 44px;
+    height: 44px;
+    color: var(--tone);
+    background: color-mix(in srgb,var(--tone) 13%,var(--card));
+    display: inline-grid;
+    place-items: center;
+    border-radius: 14px;
+    flex:none}
+    [data-theme=dark] .tile{
+    color:color-mix(in srgb,var(--tone) 60%,white)}
+    .badge,.due{
+    font-size: 13px;
+    white-space: nowrap;
+    font-weight: 600;
+    color:var(--accent-text,var(--accent));
+    background: var(--soft);
+    border-radius: 10px;
+    padding:5px 11px}
+    .due{
+    color: var(--muted);
+    background: var(--bg);
+    font-weight: 500;
+    font-size:12px}
+    .red,.bad{
+    background: #ffecee!important;
+    color:#c73a50}
+    .orange{
+    background: #fff2df;
+    color:#b25b11}
+    .good{
+    background: #daf9ed!important;
+    color:#137354}
+    .check{
+    padding: 0;
+    color:color-mix(in srgb,var(--muted) 55%,var(--card))}
+    .done strong{
+    text-decoration: line-through;
+    color:var(--muted)}
+    .done .check{
+    color:var(--accent-text,var(--accent))}
+    i{
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-right: 7px;
+    vertical-align:2px}
+    .more{
+    width: 100%;
+    padding: 13px 0;
+    justify-content: flex-start;
+    gap:12px}
+    .more svg{
+    color:var(--muted)}
+    .more svg:last-child{
+    margin-left:auto}
+    .blank{
+    text-align: center;
+    padding:26px 0}
+    progress{
+    display: block;
+    width: 100%;
+    height: 8px;
+    accent-color: var(--accent);
+    margin: 8px 0 12px;
+    border: none;
+    border-radius: 8px;
+    overflow:hidden}
+    progress::-webkit-progress-bar{
+    background:var(--bg)}
+    progress::-webkit-progress-value{
+    background:var(--accent)}
+    footer{
+    position: fixed;
+    bottom: 15px;
+    left: calc(var(--sidebar) + 4%);
+    right: 4%;
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow:0 4px 30px #19244615}
+    footer b{
+    color:var(--accent-text,var(--accent));
+    font-size:20px}
+    dialog{
+    background: var(--card);
+    color: var(--text);
+    border: none;
+    border-radius: 23px;
+    padding: 25px;
+    width: min(94vw,550px);
+    max-height: 89dvh;
+    box-shadow:0 16px 60px #10193426}
+    dialog::backdrop{
+    background: #11182760;
+    backdrop-filter:blur(5px)}
+    body:has(dialog[open]){
+    overflow:hidden}
+    dialog .square{
+    width: 34px;
+    height:34px}
+    dialog>.row:first-child{
+    margin-bottom:14px}
+    input,textarea,select,fieldset,.answer{
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 11px;
+    background: var(--bg);
+    width: 100%;
+    min-width: 0;
+    margin-top: 6px;
+    font-weight:400}
+    input[type=checkbox],input[type=radio]{
+    width: 18px;
+    height: 18px;
+    flex: none;
+    accent-color: var(--accent);
+    margin:0}
+    textarea{
+    resize:vertical}
+    label{
+    display: block;
+    margin: 15px 0;
+    font-size: 14px;
+    font-weight:550}
+    .symbols{
+    display: flex;
+    gap: 8px;
+    flex-wrap:wrap}
+    .symbols label{
+    margin: 0;
+    cursor: pointer;
+    position:relative}
+    .symbols input{
+    position: absolute;
+    opacity:0}
+    .symbols input:checked+.tile,.symbols input:focus+.tile{
+    outline:2px solid var(--accent)}
+    fieldset{
+    margin: 12px 0;
+    background:var(--card)}
+    .reader{
+    max-width: 760px;
+    margin:auto}
+    .reader h2{
+    font-size: 28px;
+    margin-top:28px}
+    article{
+    white-space: pre-wrap;
+    font-size: 18px;
+    line-height: 1.85;
+    margin:20px auto}
+    .reader article{
+    font-family: Georgia,serif;
+    font-size:21px}
+    output:not(:empty){
+    position: fixed;
+    left: 50%;
+    bottom: 100px;
+    transform: translateX(-50%);
+    background: var(--text);
+    color: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 4px 10px #0001;
+    padding: 14px 22px;
+    z-index: 6;
+    width: max-content;
+    max-width:90%}
+    @media(min-width:1780px){
+      main{
+      margin-inline: auto;
+      padding-left: calc(var(--sidebar) + 20px);
+      max-width:1740px}
+    }
+    @media(max-width:1190px){
+      :root{
+      --sidebar:202px}
+      aside{
+      padding:25px 10px}
+      .profile .grow{
+      font-size:12px}
+      section{
+      padding:16px}
+      .grid,.stats{
+      gap:14px}
+      .item{
+      gap:10px}
+      .stat{
+      min-height:120px}
+      .stat small{
+      font-size:14px}
+      .item strong{
+      font-size:14px}
+    }
+    @media(max-width:1000px){
+      :root{
+      --sidebar:0px}
+      main{
+      padding:26px 3.5% 180px}
+      aside{
+      z-index: 3;
+      inset: auto 0 calc(12px + env(safe-area-inset-bottom));
+      flex-direction: row;
+      justify-content: center;
+      gap: 9px;
+      align-items: center;
+      background: none;
+      border: none;
+      padding: 0 12px;
+      width: 100%;
+      overflow: visible;
+      pointer-events:none}
+      .brand,.secondary,.bottom,.search{
+      display:none}
+      nav,.mobileSearch{
+      display: flex;
+      align-items: center;
+      pointer-events: auto;
+      background: color-mix(in srgb,var(--card) 84%,transparent);
+      border: 1px solid var(--line);
+      box-shadow: 0 6px 30px #15234620;
+      backdrop-filter: blur(20px);
+      border-radius:32px}
+      nav{
+      flex: 1;
+      max-width: 490px;
+      padding: 5px;
+      gap:0}
+      aside nav button:not(.avatar,.mobileSearch,.grow){
+      flex: 1;
+      gap: 3px;
+      flex-direction: column;
+      font-size: 10px;
+      padding: 6px 0;
+      border-radius:24px}
+      .mobileSearch{
+      height: 56px;
+      width:56px}
+      footer{
+      bottom:calc(90px + env(safe-area-inset-bottom))}
+    }
+    @media(max-width:740px){
+      main{
+      padding:22px 15px 170px}
+      header.row{
+      gap: 7px;
+      margin-bottom:18px}
+      header small{
+      font-size:12px}
+      h1{
+      font-size: 26px;
+      line-height:1.2}
+      header .primary span{
+      display:none}
+      header .primary,.square,.avatar{
+      width: 37px;
+      height: 37px;
+      min-height: 37px;
+      border-radius: 50%;
+      padding: 0;
+      flex:none}
+      main>.tabs{
+      width: 100%;
+      margin-bottom:15px}
+      .tabs button{
+      flex: 1;
+      padding: 0 10px;
+      font-size:13px}
+      .grid{
+      grid-template-columns: minmax(0,1fr);
+      gap:15px}
+      .stats{
+      gap: 8px;
+      margin-bottom:15px}
+      .stat{
+      min-height: 118px;
+      padding: 13px 10px;
+      align-items: start;
+      border-radius:18px}
+      .stat small{
+      font-size: 12px;
+      min-height:32px}
+      .stat b{
+      font-size: 29px;
+      margin-top:3px}
+      .art{
+      position: absolute;
+      bottom: 4px;
+      width: 53%;
+      right: 4px;
+      max-width:72px}
+      h2{
+      font-size:18px}
+      .item small{
+      font-size:12px}
+      .badge,.due{
+      padding: 5px 8px;
+      font-size:12px}
+      .tile{
+      width: 39px;
+      height: 39px;
+      border-radius:12px}
+      .item{
+      min-height: 68px;
+      padding:11px 0}
+      footer{
+      padding: 12px;
+      gap: 7px;
+      font-size:13px}
+      footer b{
+      font-size:16px}
+      dialog{
+      padding:18px}
+      input,textarea,select{
+      font-size:16px}
+      .reader h2{
+      font-size:23px}
+      .reader article{
+      font-size:19px}
+    }
+    @media(max-width:380px){
+      .stat small{
+      font-size:11px}
+      .stat b{
+      font-size:24px}
+      .stat{
+      padding:11px 7px}
+      .art{
+      width:45%}
+      aside{
+      padding: 0 6px;
+      gap:5px}
+      aside nav button:not(.avatar,.mobileSearch,.grow){
+      font-size:9px}
+      .mobileSearch{
+      width: 46px;
+      height:46px}
+      main{
+      padding-inline:10px}
+      .tabs button{
+      padding-inline:6px}
+      section{
+      padding:13px}
+      .item{
+      gap:7px}
+    }
+    .notice{
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--soft);
+    color:var(--accent-text,var(--accent));
+    padding: 12px;
+    border-radius:12px}
+    [hidden]{
+    display:none!important}
+    main.welcome{
+    margin: 0;
+    max-width: none;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background:var(--card)}
+    .welcome>div{
+    width: min(100%,320px);
+    text-align:center}
+    .welcome h1{
+    font-size: 36px;
+    letter-spacing: -1.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin:0 0 10px}
+    .welcome p{
+    margin: 0 0 28px;
+    color:var(--muted)}
+    .welcome button{
+    width: 100%;
+    min-height: 48px;
+    margin: 5px 0;
+    font-size:16px}
+    .emblem{
+    display: inline-grid;
+    place-items: center;
+    background: var(--accent);
+    color: var(--ink);
+    width: 1.35em;
+    height: 1.35em;
+    border-radius:30%}
+    button:focus-visible{
+    outline: 3px solid var(--accent);
+    outline-offset:3px}
+    .spaces {display:flex;align-items:center;gap:6px;margin-bottom:22px;min-width:0}
+    .spaces .tabs {overflow-x:auto;scrollbar-width:thin;min-width:0}
+    .spaces .tabs button {flex:none;white-space:nowrap}
+    .spaces .tabs span {max-width: min(40vw,240px);overflow:hidden;text-overflow:ellipsis}
+    .spaces>.square {flex:none}
+    .palette {margin-top:18px;display:grid;gap:12px}
+    .palette label {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0}
+    .palette input {width:58px;height:38px;cursor:pointer;padding:3px;border-radius:10px}
+    .palette button {justify-self:start}
+    .upload {display:block;margin:12px 0;min-width:0}
+    .upload input {font-size:14px;max-width:100%;padding:8px}
+    .upload input::file-selector-button {cursor:pointer;border:0;border-radius:9px;background:var(--soft);color:var(--accent-text,var(--accent));padding:8px 12px;margin-right:9px}
+    .upload small {display:block;margin-top:5px}
+    .upload progress {width:100%;accent-color:var(--accent)}
+    @media(max-width:740px){.spaces{margin-bottom:15px}.spaces .tabs button{padding:0 9px}}
   </style>
 </head>
 <body>
@@ -866,7 +881,7 @@ const types = {
 const symbols = ['TrendingUp', 'Calculator', 'Globe', 'BriefcaseBusiness', 'Landmark', 'PieChart', 'Scale', 'Brain', 'CodeXml', 'Palette', 'Heart', 'Music', 'FlaskConical', 'BookMarked'];
 const colors = ['#416feb', '#8961e4', '#129a80', '#ed873a', '#df6386', '#309cc7'];
 let page = 'home',
-  space = Number(ls[prefix + 'space'] || 0),
+  space = 0,
   data = [],
   user = null,
   api,
@@ -882,8 +897,58 @@ let page = 'home',
   timer;
 const theme = () => ls[prefix + 'theme'] || 'auto',
   system = matchMedia('(prefers-color-scheme:dark)');
+// Локальна палітра для кожного режиму.
+const paletteKey = () => prefix + 'colors:' + document.documentElement.dataset.theme;
+function luminance(hex) {
+  const channels = hex.slice(1).match(/../g).map(pair => {
+    const c = parseInt(pair, 16) / 255;
+    return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+  });
+  return .2126 * channels[0] + .7152 * channels[1] + .0722 * channels[2];
+}
+function palette() {
+  let stored;
+  try { stored = JSON.parse(ls.getItem(paletteKey())); } catch {}
+  const defaults = document.documentElement.dataset.theme === 'dark'
+    ? {bg:'#121316',accent:'#a8c7fa'} : {bg:'#f4f5f8',accent:'#3b5bdb'};
+  return Object.fromEntries(Object.entries(defaults).map(([name, fallback]) =>
+    [name, /^#[0-9a-f]{6}$/i.test(stored?.[name]) ? stored[name] : fallback]));
+}
+function paletteControls() {
+  const {bg,accent} = palette();
+  return `<div class="palette">
+    <label>Колір фону<input type="color" data-color="bg" value="${bg}"></label>
+    <label>Акцентний колір<input type="color" data-color="accent" value="${accent}"></label>
+    ${btn('resetColors','Скинути кольори','soft')}
+  </div>`;
+}
+document.addEventListener('input', e => {
+  const channel = e.target.dataset.color;
+  if (!['bg','accent'].includes(channel)) return;
+  ls.setItem(paletteKey(), JSON.stringify({...palette(), [channel]:e.target.value}));
+  apply();
+});
 function apply() {
   document.documentElement.dataset.theme = theme() === 'auto' ? system.matches ? 'dark' : 'light' : theme();
+  const root = document.documentElement;
+  const {bg,accent} = palette();
+  $('meta[name="theme-color"]').content = accent;
+  for (const name of ['bg','card','text','line','muted','accent','accent-text','ink','soft'])
+    root.style.removeProperty('--' + name);
+  if (!ls.getItem(paletteKey())) return;
+  const dark = luminance(bg) < .18;
+  const fg = dark ? '#ffffff' : '#101217';
+  const a = luminance(accent);
+  const colors = {
+    bg, accent, text:fg,
+    card:'color-mix(in srgb, var(--bg) 76%, ' + (dark ? '#101217' : '#ffffff') + ')',
+    muted:'color-mix(in srgb, var(--text) 80%, var(--card))',
+    line:'color-mix(in srgb, var(--text) 19%, var(--card))',
+    soft:'color-mix(in srgb, var(--accent) 14%, var(--card))',
+    ink:a > .179 ? '#000000' : '#ffffff',
+    'accent-text':(dark ? a > .55 : a < .095) ? accent : 'color-mix(in srgb, var(--accent) 22%, var(--text))'
+  };
+  for(const [name,value] of Object.entries(colors)) root.style.setProperty('--'+name,value);
 }
 system.onchange = () => {
   apply();
@@ -910,7 +975,81 @@ function modal(title, body) {
 const list = (k, s = '') => data.filter(x => x.space === space && x.k === k && (!s || x.sub === s)).sort((a, b) => b.updated - a.updated);
 const get = i => data.find(x => x.id === i);
 const score = s => sum(list('g', s));
-function save(items, remove = [], preserveTime = false) {
+// Вкладки мають стабільні числові ідентифікатори, незалежні від порядку.
+const SPACE_DOC = '_educatorSpaces';
+const initialSpaces = () => [{id:0,name:'Університет'}];
+let spaces = initialSpaces(), spacesReady = false;
+const validSpace = n => Number.isInteger(n) && n >= 0;
+const activeKey = () => prefix + 'space:' + user.uid;
+const fitsDocument = o => new TextEncoder().encode(JSON.stringify(o)).length < 900000;
+function mergeSpaces(saved, records) {
+  const all = new Map();
+  for (const entry of saved) {
+    if (!validSpace(entry?.id) || typeof entry.name !== 'string' || !entry.name.trim() || entry.name.length > 80)
+      throw Error('Некоректний простір');
+    if (!all.has(entry.id)) all.set(entry.id, {id:entry.id,name:entry.name.trim()});
+  }
+  for (const {space:id} of records) {
+    if (validSpace(id) && !all.has(id)) all.set(id,{id,name:
+      id === 0 ? 'Університет' : id === 1 ? 'Особисте' : 'Простір '+id});
+  }
+  return all.size ? [...all.values()] : initialSpaces();
+}
+function spaceBar() {
+  const buttons = spaces.map(t => btn('space:'+t.id,
+    icon(t.id === 0 ? 'GraduationCap' : 'Layers',18)+'<span>'+esc(t.name)+'</span>',
+    t.id === space ? 'active' : '')).join('');
+  return `<div class="spaces"><div class="tabs" aria-label="Навчальні простори">${buttons}</div>
+    ${ib('newSpace','Plus','Додати простір')}${ib('editSpace','Pencil','Редагувати простір')}</div>`;
+}
+function switchSpace(id) {
+  if (!spaces.some(t=>t.id===id)) return;
+  space = id;
+  ls[activeKey()] = String(space);
+  quiz = null;
+  go(['subject','grade'].includes(page) ? 'home' : page);
+}
+function editSpace(create) {
+  if (!spacesReady || !col) return toast('Спочатку дочекайтеся завантаження даних.');
+  const current = spaces.find(t=>t.id===space);
+  const remove = !create && spaces.length > 1 ? btn('removeSpace:'+space,'Видалити простір','danger') : '';
+  form(create ? 'Новий простір' : 'Редагувати простір',
+    input('name','Назва простору',create ? '' : current.name,'text','required maxlength="80"') + remove,
+    ({name}) => {
+      if (!create && !spaces.some(t=>t.id===current.id)) throw Error('Цей простір уже видалено.');
+      const id = create ? Math.max(...spaces.map(t=>t.id)) + 1 : current.id;
+      if (!Number.isSafeInteger(id)) throw Error('Недоступний номер простору.');
+      const next = create ? [...spaces,{id,name}] : spaces.map(t=>t.id===id ? {id,name} : t);
+      if (save([],[],true,next)) switchSpace(id);
+    }, create ? 'Створити' : 'Зберегти');
+}
+function removeSpace(id) {
+  const current = spaces.find(t=>t.id===id);
+  if (!current || spaces.length <= 1) return;
+  const next = spaces.filter(t=>t.id!==id), first = next[0];
+  const records = data.filter(x=>x.space===id);
+  const message = 'Видалити простір «'+current.name+'»?' +
+    (records.length ? ' Усі записи ('+records.length+') буде перенесено до «'+first.name+'».' : '');
+  if (!confirm(message)) return;
+  if (save(records.map(x=>({...x,space:first.id})),[],true,next)) switchSpace(first.id);
+}
+function syncSpaces(snap) {
+  const metadata = snap.docs.find(d=>d.id===SPACE_DOC)?.data();
+  data = snap.docs.filter(d=>d.id!==SPACE_DOC).map(d=>({...d.data(),id:d.id}));
+  const saved = metadata?.spaces;
+  spaces = mergeSpaces(Array.isArray(saved) && saved.length ? saved : initialSpaces(), data);
+  const preferred = Number(ls[activeKey()] ?? 0);
+  const active = spaces.find(t=>t.id===preferred) || spaces[0];
+  if (active.id !== space) {
+    dialog.close();
+    course = selected = '';
+    quiz = null;
+    page = 'home';
+  }
+  space = active.id;
+  spacesReady = true;
+}
+function save(items, remove = [], preserveTime = false, nextSpaces = null) {
   if (!user || !col) return false;
   let changes = items.map(x => ({
     ...x,
@@ -919,12 +1058,34 @@ function save(items, remove = [], preserveTime = false) {
   }));
   let next = [...changes, ...data.filter(x => !remove.includes(x.id) && !changes.some(y => y.id === x.id))];
   try {
-    if (changes.some(o => new TextEncoder().encode(JSON.stringify(o)).length > 900000)) throw Error();
-    for (let i = 0; i < changes.length + remove.length; i += 400) {
-      let batch = api.writeBatch(db);
-      [...changes, ...remove].slice(i, i + 400).forEach(x => typeof x === 'string' ? batch.delete(api.doc(col, x)) : batch.set(api.doc(col, x.id), x));
-      batch.commit().catch(() => toast('Не вдалося синхронізувати. Перевірте правила Firestore.'));
+    const writes = [...changes,...remove];
+    if (nextSpaces) writes.push({id:SPACE_DOC,user_id:user.uid,updated:Date.now(),spaces:nextSpaces});
+    if (writes.some(o=>typeof o !== 'string' && !fitsDocument(o))) {
+      toast('Розмір запису має бути меншим за 900 КБ. Розділіть матеріал.');
+      return false;
     }
+    // Не перевищуємо ліміт розміру запиту під час імпорту великих конспектів.
+    let batch = api.writeBatch(db), count = 0, bytes = 0;
+    const commit = () => batch.commit().catch(()=>toast('Не вдалося синхронізувати. Перевірте правила Firestore.'));
+    for (const item of writes) {
+      const size = new TextEncoder().encode(JSON.stringify(item)).length;
+      if (count >= 400 || bytes + size > 7000000) {
+        commit();
+        batch = api.writeBatch(db);
+        count = bytes = 0;
+      }
+      if (typeof item === 'string') batch.delete(api.doc(col,item));
+      else batch.set(api.doc(col,item.id),item);
+      count++;
+      bytes += size;
+    }
+    if (count) commit();
+    if (nextSpaces) spaces = nextSpaces;
+
+
+
+
+
     data = next;
     render();
     return true;
@@ -996,7 +1157,7 @@ function panel() {
   if (page === 'home') return dashboard();
   if (page === 'subject' || page === 'grade') return detail();
   if (page === 'settings') return settings();
-  if (page === 'backup') return block('Резервна копія', '', `<p>JSON містить обидва простори поточного профілю, без ключів та паролів. Імпорт додає нові записи й пропускає наявні ідентифікатори.</p>${btn('export', icon('Download') + 'Експортувати JSON', 'primary')}<label>Імпортувати копію<input type="file" id="file" accept=".json"></label>`);
+  if (page === 'backup') return block('Резервна копія', '', `<p>JSON містить усі простори поточного профілю, без ключів та паролів. Імпорт додає нові записи й пропускає наявні ідентифікатори.</p>${btn('export', icon('Download') + 'Експортувати JSON', 'primary')}<label>Імпортувати копію<input type="file" id="file" accept=".json"></label>`);
   if (page === 'g') {
     let ss = list('s'),
       total = Math.round(ss.reduce((a, x) => a + score(x.id), 0) * 100) / 100;
@@ -1055,17 +1216,21 @@ function render() {
     ...extra
   }[page]?.[1];
   $('main').innerHTML = `<header class="row between"><div class="grow"><small>${date(day(), true)}</small><h1>${title}</h1></div>${btn('search', icon('Search', 18) + 'Пошук <kbd>Ctrl K</kbd>', 'search')}${ib('theme', document.documentElement.dataset.theme === 'dark' ? 'Sun' : 'Moon', 'Змінити тему')}${avatar}${btn('quick', icon('Plus') + '<span>Додати</span>', 'primary', 'Швидке додавання')}</header>
-${tabs('space', [icon('GraduationCap', 19) + 'Університет', icon('User', 18) + 'Особисте'], space)}
+${spaceBar()}
 ${panel()}`;
+  const strip = $('.spaces .tabs'), currentTab = strip.querySelector('.active');
+  if (currentTab) strip.scrollLeft = currentTab.getBoundingClientRect().left - strip.getBoundingClientRect().left - 4;
 }
 const input = (name, label, v = '', type = 'text', attrs = 'required') => `<label>${label}<input name="${name}" type="${type}" value="${esc(v)}" ${attrs}></label>`;
-const area = (name, label, v = '', rows = 6) => `<label>${label}<textarea name="${name}" rows="${rows}" required maxlength="180000">${esc(v)}</textarea></label>`;
+const area = (name, label, v = '', rows = 6, required = true) =>
+  `<label>${label}<textarea name="${name}" rows="${rows}" ${required ? 'required' : ''} maxlength="${TEXT_LIMIT}">${esc(v)}</textarea></label>`;
 const select = (name, label, items, v, optional = false) => `<label>${label}<select name="${name}" ${optional ? '' : 'required'}>${optional ? '<option value="">Без прив’язки</option>' : ''}${items.map(x => `<option value="${esc(x.id)}" ${x.id === v ? 'selected' : ''}>${esc(x.title)}</option>`).join('')}</select></label>`;
 function form(title, body, fn, submit = 'Зберегти', remove = '') {
   modal(title, `<form>${body}<p class="error" role="alert"></p><div class="row between"><button class="primary">${submit}</button>${remove ? ib('delete:' + remove, 'Trash2', 'Видалити', 'danger') : ''}</div></form>`);
   let form = $('form');
   form.onsubmit = async e => {
     e.preventDefault();
+    if (form.querySelector('.upload progress:not([hidden])')) return;
     let b = e.submitter || form.querySelector('.primary');
     b.disabled = true;
     try {
@@ -1081,6 +1246,113 @@ function form(title, body, fn, submit = 'Зберегти', remove = '') {
       b.disabled = false;
     }
   };
+}
+// Файли читаються локально. Бібліотеки потрібні лише для DOCX і PDF.
+const TEXT_LIMIT = 180000;
+const PDF_BASE = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/';
+let mammothReady;
+function loadMammoth() {
+  if (window.mammoth) return Promise.resolve(window.mammoth);
+  if (!mammothReady) mammothReady = new Promise((resolve,reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/mammoth@1.9.0/mammoth.browser.min.js';
+    script.onload = () => window.mammoth ? resolve(window.mammoth) : reject(Error());
+    script.onerror = () => reject(Error());
+    document.head.append(script);
+  }).catch(() => { mammothReady = null; throw Error('Не вдалося завантажити модуль DOCX. Перевірте інтернет.'); });
+  return mammothReady;
+}
+function checkLength(text) {
+  if (text.length > TEXT_LIMIT) throw Error('Забагато тексту. Ліміт — 180 000 символів. Розділіть файл на частини.');
+  return text;
+}
+function pdfLines(items) {
+  let lines = [], line = '', last;
+  for (const item of items) {
+    if (typeof item.str !== 'string') continue;
+    const x = item.transform[4], y = item.transform[5];
+    const height = Math.max(1, item.height || last?.height || 10);
+    if (last) {
+      const dy = Math.abs(y-last.y);
+      if (dy > height * .55 || last.eol) {
+        if (line.trim()) lines.push(line.trimEnd());
+        if (dy > height * 1.85 || (!line.trim() && last.eol)) lines.push('');
+        line = '';
+      } else if (x-last.end > height * .18 && !/\s$/.test(line)) line += ' ';
+    }
+    line += item.str;
+    last = {y, end:x+item.width, height, eol:item.hasEOL};
+  }
+  return [...lines,line].join('\n').trim();
+}
+async function readPdf(file, report) {
+  const pdf = await import(PDF_BASE+'build/pdf.min.mjs').catch(() => {
+    throw Error('Не вдалося завантажити модуль PDF. Перевірте інтернет.');
+  });
+  pdf.GlobalWorkerOptions.workerSrc = PDF_BASE+'build/pdf.worker.min.mjs';
+  const task = pdf.getDocument({data:await file.arrayBuffer(),isEvalSupported:false,
+    cMapUrl:PDF_BASE+'cmaps/',cMapPacked:true,standardFontDataUrl:PDF_BASE+'standard_fonts/'});
+  try {
+    const doc = await task.promise;
+    let text = '';
+    for (let n=1; n<=doc.numPages; n++) {
+      report('Сторінка '+n+' з '+doc.numPages);
+      const page = await doc.getPage(n);
+      const part = pdfLines((await page.getTextContent()).items);
+      page.cleanup();
+      if (part) text = checkLength(text + (text ? '\n\n' : '') + part);
+    }
+    return text;
+  } finally { await task.destroy(); }
+}
+function fileField(target) {
+  const accept = target === 'raw' ? '.txt,.md,.json,.docx,.pdf' : '.txt,.md,.docx,.pdf';
+  return `<label class="upload">Імпорт із файлу
+    <input type="file" data-import="${target}" accept="${accept}">
+    <progress hidden aria-label="Обробка файлу"></progress>
+    <small role="status">${accept.split(',').join(', ')} · до 180 000 символів</small>
+  </label>`;
+}
+async function importText(el) {
+  const file = el.files[0];
+  if (!file) return;
+  const f = el.form, target = el.dataset.import, field = f.elements.namedItem(target);
+  const status = el.parentElement.querySelector('small'), progress = el.parentElement.querySelector('progress');
+  const submit = f.querySelector('.primary'), error = f.querySelector('.error');
+  const report = message => status.textContent = message;
+  const ext = file.name.split('.').pop().toLowerCase();
+  el.disabled = submit.disabled = field.readOnly = true;
+  progress.hidden = false;
+  status.classList.remove('error');
+  error.textContent = '';
+  report('Обробка файлу…');
+  try {
+    if (!el.accept.split(',').includes('.'+ext)) throw Error('Цей формат не підтримується.');
+    if (!file.size) throw Error('Файл порожній.');
+    let text;
+    if (ext === 'pdf') text = await readPdf(file,report);
+    else if (ext === 'docx') {
+      const mammoth = await loadMammoth();
+      const result = await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
+      text = result.value;
+      if (target === 'raw') text = text.replace(/\n\n/g,'\n');
+    } else text = await file.text();
+    checkLength(text);
+    if (!text.trim()) throw Error('Тексту не знайдено. Для сканованих PDF спершу розпізнайте текст.');
+    field.value = text.trim();
+    const title = f.elements.namedItem('title');
+    if (!title.value.trim()) title.value = file.name.replace(/\.[^.]+$/,'').slice(0,160);
+    report('Завантажено символів — '+field.value.length);
+  } catch (err) {
+    status.classList.add('error');
+    const message = /^(Забагато|Не вдалося|Файл|Тексту|Цей формат)/.test(err.message)
+      ? err.message : 'Не вдалося прочитати документ. Перевірте формат і захист файлу.';
+    report(message);
+  } finally {
+    progress.hidden = true;
+    el.disabled = submit.disabled = field.readOnly = false;
+    el.value = '';
+  }
 }
 // Редактор записів і тестів
 function edit(k, x = {}, sub = '', bulk = false) {
@@ -1099,8 +1371,12 @@ function edit(k, x = {}, sub = '', bulk = false) {
   if (['g', 't'].includes(k)) body += input('date', k === 'g' ? 'Дата' : 'Термін', x.date || day(), 'date');
   if (k === 'm' || k === 's') body += select('parent', 'Курс', list('c'), x.parent, true);
   if (['t', 'n', 'q'].includes(k) && list('m').length) body += select('parent', 'Модуль', list('m'), x.parent, true);
-  if (['n', 'w', 'm', 'c', 't'].includes(k)) body += area('body', k === 'w' ? 'Визначення' : k === 'n' ? 'Текст' : 'Опис (необов’язково)', x.body, k === 'n' ? 12 : 3).replace(['n', 'w'].includes(k) ? '__' : 'required', '');
-  if (k === 'q') body += bulk ? area('raw', 'Текст або масив JSON', '', 10) + '<small>Питання на першому рядку, далі кожен варіант з нового рядка. Перед правильними поставте +, між питаннями залиште порожній рядок. Приклад JSON є в README.</small>' : '<div id="questions"></div>' + btn('question', '+ Запитання', 'soft');
+  if (k === 'n') body += fileField('body');
+  if (['n', 'w', 'm', 'c', 't'].includes(k)) {
+    const label = k === 'w' ? 'Визначення' : k === 'n' ? 'Текст' : 'Опис (необов’язково)';
+    body += area('body', label, x.body, k === 'n' ? 12 : 3, ['n','w'].includes(k));
+  }
+  if (k === 'q') body += bulk ? fileField('raw') + area('raw', 'Текст або масив JSON', '', 10) + '<small>Питання на першому рядку, далі кожен варіант з нового рядка. Перед правильними поставте +, між питаннями залиште порожній рядок. JSON: [{"question":"2 + 2?","options":["3","4"],"correct":[1]}]</small>' : '<div id="questions"></div>' + btn('question', '+ Запитання', 'soft');
   form((x.id ? 'Редагувати · ' : 'Додати · ') + types[k].toLowerCase(), body, (v, f) => {
     let obj = {
       space,
@@ -1315,7 +1591,7 @@ ${block('Тема', '', tabs('mode', {
     auto: 'Системна',
     light: 'Світла',
     dark: 'Темна'
-  }, theme()))}
+}, theme()) + paletteControls())}
 ${block('Gemini', '', `<p>Власний ключ діятиме тільки в цій вкладці. Використовуйте окремий обмежений ключ. Клієнтський код не приховує його від браузера.</p>${input('key', 'Ключ Gemini API', '', 'password', 'autocomplete="off" placeholder="' + (sessionStorage[keyName()] ? 'Ключ додано' : 'Вставте ключ') + '"')}<div class="row wrap">${btn('key', 'Зберегти', 'primary')}${btn('clearKey', 'Прибрати', 'soft')}</div>`)}
 ${block('Дані', '', btn('go:backup', 'Імпорт / Експорт', 'soft') + btn('results', 'Мої результати', 'link'))}</div>`;
 }
@@ -1382,6 +1658,9 @@ function changeAccount(account) {
   dialog.close();
   user = account;
   data = [];
+  spacesReady = false;
+  spaces = initialSpaces();
+  space = 0;
   page = 'home';
   quiz = null;
   if (!user) return render();
@@ -1392,10 +1671,10 @@ function changeAccount(account) {
     includeMetadataChanges: true
   }, snap => {
     if (user !== account) return;
-    data = snap.docs.map(d => ({
-      ...d.data(),
-      id: d.id
-    }));
+    syncSpaces(snap);
+
+
+
     cloudStatus = snap.metadata.hasPendingWrites ? 'Очікує синхронізації' : snap.metadata.fromCache ? 'Локальний кеш' : 'Синхронізовано';
     render();
   }, () => {
@@ -1415,12 +1694,13 @@ function search() {
   };
   q.oninput();
 }
-// Резервна копія обох просторів
+// Резервна копія всіх просторів
 function download() {
   let a = document.createElement('a');
   a.download = 'educator-' + day() + '.json';
   a.href = URL.createObjectURL(new Blob([JSON.stringify({
     version: 1,
+    spaces,
     items: data.map(({
       user_id,
       ...o
@@ -1434,12 +1714,14 @@ function download() {
 function restore(raw) {
   let {
     version,
+    spaces: archived = [],
     items
   } = JSON.parse(raw);
   if (version !== 1 || !Array.isArray(items) || new Set(items.map(x => x.id)).size !== items.length) throw Error();
+  if (!Array.isArray(archived)) throw Error();
   for (let x of items) {
     if (x.sub != null && typeof x.sub !== 'string' || x.parent != null && typeof x.parent !== 'string' || x.body != null && typeof x.body !== 'string') throw Error();
-    if (!Object.hasOwn(types, x.k) || typeof x.k !== 'string' || typeof x.id !== 'string' || !/^[a-z0-9-]{1,80}$/i.test(x.id) || typeof x.title !== 'string' || ![0, 1].includes(x.space) || !Number.isFinite(x.updated) || JSON.stringify(x).length > 250000) throw Error();
+    if (!Object.hasOwn(types, x.k) || typeof x.k !== 'string' || typeof x.id !== 'string' || !/^[a-z0-9-]{1,80}$/i.test(x.id) || typeof x.title !== 'string' || !validSpace(x.space) || !Number.isFinite(x.updated) || !fitsDocument(x)) throw Error();
     if (x.k === 's' && (!Number.isFinite(x.max) || x.max <= 0 || !Number.isInteger(x.sym) || !symbols[x.sym])) throw Error();
     if (x.k === 'g' && !Number.isFinite(x.points)) throw Error();
     if (x.k === 'n' && typeof x.body !== 'string') throw Error();
@@ -1451,11 +1733,17 @@ function restore(raw) {
     if (x.date && !(typeof x.date === 'string' && /^\d{4}-\d\d-\d\d$/.test(x.date))) throw Error();
   }
   let fresh = items.filter(x => !get(x.id));
-  if (save(fresh, [], true)) toast('Додано записів — ' + fresh.length);
+  const empty = !data.length && spaces.length===1 && spaces[0].id===0 && spaces[0].name==='Університет';
+  const next = mergeSpaces(empty && archived.length ? archived : [...spaces,...archived],fresh);
+  if (save(fresh, [], true, next)) {
+    if (!next.some(t=>t.id===space)) switchSpace(next[0].id);
+    toast('Додано записів — '+fresh.length);
+  }
 }
 document.onchange = async e => {
   if (!user) return;
   let el = e.target;
+  if(el.dataset.import) return importText(el);
   if (el.name === 'reader') {
     selected = el.value;
     render();
@@ -1489,9 +1777,15 @@ document.onclick = async e => {
     case 'close':
       return dialog.close();
     case 'space':
-      space = Number(v);
-      ls[prefix + 'space'] = v;
-      return go(['subject', 'grade'].includes(page) ? 'home' : page);
+      return switchSpace(Number(v));
+    case 'newSpace': return editSpace(true);
+    case 'editSpace': return editSpace(false);
+    case 'removeSpace': return removeSpace(Number(v));
+
+
+    case 'resetColors':
+      ls.removeItem(paletteKey());
+      return render();
     case 'theme':
     case 'mode':
       ls[prefix + 'theme'] = v || (document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
