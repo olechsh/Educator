@@ -756,6 +756,18 @@
     summary {font-weight:600;cursor:pointer;overflow-wrap:anywhere}
     dialog:has(.original) {width:min(940px,96vw)}
     button:disabled {opacity:.55;cursor:default}
+    .attachment strong{overflow-wrap:anywhere}
+    .attachment:empty{display:none}
+    .attachment [role=status]{display:block;color:var(--accent-text,var(--accent))}
+    .fileActions{margin:14px 0}
+    .ppt{container-type:inline-size;position:relative;overflow:hidden;color:#1d2634;font-family:Calibri,Arial,sans-serif;margin-top:10px;border-radius:8px}
+    .ppt>div,.ppt>img{position:absolute;overflow:auto;line-height:1.16;font-size:1.65cqw}
+    .ppt>img{object-fit:contain}
+    .ppt table td{padding:.3cqw;border:1px solid #aaa}
+    .slide:has(.ppt){padding:8px;min-height:0}
+    .document iframe{display:block}
+    .document pre{white-space:pre;overflow:auto}
+    .document blockquote{border-left:3px solid var(--accent);padding-left:16px}
   </style>
 </head>
 <body>
@@ -1147,7 +1159,7 @@ function task(x) {
   return `<div class="item ${x.done ? 'done' : ''}">${ib('done:' + x.id, x.done ? 'CircleCheck' : 'Circle', x.done ? 'Відновити' : 'Виконати', 'check')}${btn('edit:' + x.id, `<span class="grow"><strong>${esc(x.title)}</strong><small>${sub ? `<i style="background:${colors[sub.sym % 6]}"></i>${esc(sub.title)}` : 'Без предмета'}</small></span>${d ? `<b class="due ${d <= day() ? 'red' : d === day(1) ? 'orange' : ''}">${d === day() ? 'Сьогодні' : d === day(1) ? 'Завтра' : date(d)}</b>` : ''}`, 'grow row')}</div>`;
 }
 function note(x) {
-  return btn('view:' + x.id, `<span class="grow"><strong>${esc(x.title)}</strong><small class="clip">${esc(x.body)}</small></span><small>${date(localDay(x.updated))}</small>`, 'item');
+  return btn('view:' + x.id, `<span class="grow"><strong>${esc(x.title)}</strong><small class="clip">${esc(x.file && x.mode!=='text' ? x.file.name : x.body)}</small></span><small>${date(localDay(x.updated))}</small>`, 'item');
 }
 function localDay(ms) {
   let d = new Date(ms);
@@ -1336,10 +1348,10 @@ async function readPdf(file, report,full=false) {
 }
 function fileField(target) {
   const accept = '.txt,.md,.docx,.pdf,.pptx'+(target==='raw'?',.json':'');
-  return `<label class="upload">Імпорт із файлу
+  return `<label class="upload">${target==='body'?'Прикріпити оригінал':'Імпорт із файлу'}
     <input type="file" data-import="${target}" accept="${accept}">
     <progress hidden aria-label="Обробка файлу"></progress>
-    <small role="status">${accept.split(',').join(', ')} · до 180 000 символів</small>
+    <small role="status">${accept.split(',').join(', ')}${target==='raw'?' · до 180 000 символів':''}</small>
   </label>`;
 }
 async function importText(el) {
@@ -1351,6 +1363,7 @@ async function importText(el) {
   const report = message => status.textContent = message;
   const ext = file.name.split('.').pop().toLowerCase();
   el.disabled = submit.disabled = field.readOnly = true;
+  const convert=f.querySelector('.attachment button');if(convert)convert.disabled=true;
   progress.hidden = false;
   status.classList.remove('error');
   error.textContent = '';
@@ -1358,6 +1371,16 @@ async function importText(el) {
   try {
     if (!el.accept.split(',').includes('.'+ext)) throw Error('Цей формат не підтримується.');
     if (!file.size) throw Error('Файл порожній.');
+    if(target==='body'){
+      const packed=await noteAttachment(file);
+      if(!f.isConnected)return;
+      f.attachment=packed;
+      editorAttachment(f,packed.meta,'original');
+      const title=f.elements.namedItem('title');
+      if(!title.value.trim())title.value=file.name.replace(/\.[^.]+$/,'').slice(0,160);
+      report('Оригінал готовий до збереження.');
+      return;
+    }
     const text=await extract(file,report,target);
 
     checkLength(text);
@@ -1376,6 +1399,7 @@ async function importText(el) {
   } finally {
     progress.hidden = true;
     el.disabled = submit.disabled = field.readOnly = false;
+    if(convert)convert.disabled=false;
     el.value = '';
   }
 }
@@ -1396,13 +1420,13 @@ function edit(k, x = {}, sub = '', bulk = false) {
   if (['g', 't'].includes(k)) body += input('date', k === 'g' ? 'Дата' : 'Термін', x.date || day(), 'date');
   if (k === 'm' || k === 's') body += select('parent', 'Курс', list('c'), x.parent, true);
   if (['t', 'n', 'q'].includes(k) && list('m').length) body += select('parent', 'Модуль', list('m'), x.parent, true);
-  if (k === 'n') body += fileField('body');
+  if (k==='n') body+=fileField('body')+'<div class="attachment"></div>';
   if (['n', 'w', 'm', 'c', 't'].includes(k)) {
     const label = k === 'w' ? 'Визначення' : k === 'n' ? 'Текст' : 'Опис (необов’язково)';
     body += area('body', label, x.body, k === 'n' ? 12 : 3, ['n','w'].includes(k));
   }
   if (k === 'q') body += bulk ? fileField('raw') + area('raw', 'Текст або масив JSON', '', 10) + '<small>Питання на першому рядку, далі кожен варіант з нового рядка. Перед правильними поставте +, між питаннями залиште порожній рядок. JSON: [{"question":"2 + 2?","options":["3","4"],"correct":[1]}]</small>' : '<div id="questions"></div>' + btn('question', '+ Запитання', 'soft');
-  form((x.id ? 'Редагувати · ' : 'Додати · ') + types[k].toLowerCase(), body, (v, f) => {
+  form((x.id ? 'Редагувати · ' : 'Додати · ') + types[k].toLowerCase(), body, async (v, f) => {
     let obj = {
       space,
       id: id(),
@@ -1428,6 +1452,16 @@ function edit(k, x = {}, sub = '', bulk = false) {
     }
     if (x.id && !get(x.id)) throw Error("Запис уже видалено.");
     if (f.attachment) obj.file=f.attachment.meta;
+    if(k==='n' && obj.file){
+      obj.mode=f.querySelector('[data-text-mode]').checked?'text':'original';
+      obj.fileName=obj.file.name;
+      obj.fileType=obj.file.mime;
+      if(f.attachment && obj.file.storage==='local'){
+        const owner=user.uid;
+        await localFile(owner,obj.file.token,f.attachment.source);
+        if(!f.isConnected||!dialog.open||user?.uid!==owner||space!==obj.space)return;
+      }
+    }
     if (save([...(f.attachment?.chunks||[]),obj])) {
       if(page==='read'&&k==='n'){selected=obj.id;render()}
       dialog.close();
@@ -1435,7 +1469,7 @@ function edit(k, x = {}, sub = '', bulk = false) {
     }
   }, 'Зберегти', x.id);
   if (k === 'q' && !bulk) (x.qs || [{}]).forEach(question);
-  if (k==='n' && x.file && !x.body) dialog.querySelector('textarea').required=false;
+  if(k==='n'&&x.file)editorAttachment(dialog.querySelector('form'),x.file,x.mode);
 }
 function option(el, t = '', yes = false) {
   el.insertAdjacentHTML('beforeend', `<div class="row opt"><input type="checkbox" aria-label="Правильна відповідь" ${yes ? 'checked' : ''}><input placeholder="Варіант відповіді" value="${esc(t)}"></div>`);
@@ -1516,6 +1550,17 @@ function generator() {
 
     let n = get(v.note),
       qs;
+    if(!n)throw Error('Конспект недоступний.');
+    if(n.file && n.mode!=='text'){
+      const button=f.querySelector('.primary');
+      button.textContent='Читання оригіналу…';
+      try{
+        const body=await fileText(n.file,msg=>button.textContent=msg);
+        if(!f.isConnected||!dialog.open)return;
+        if(!body.trim())throw Error('Немає тексту для генерації тесту.');
+        n={...n,body};
+      }finally{button.textContent='Згенерувати'}
+    }
     if (v.ai) {
       try {
         let r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent', {
@@ -1845,19 +1890,193 @@ function cdn(path, name) {
   return libraries.get(name);
 }
 const zipLibrary = () => cdn('jszip@3.10.1/dist/jszip.min.js','JSZip');
-async function presentation(file) {
+
+// Великі оригінали зберігаються в браузері окремо для кожного акаунта.
+const LOCAL_LIMIT=850000;
+let fileDatabase;
+function database(){
+  if(!fileDatabase) fileDatabase=new Promise((resolve,reject)=>{
+    const request=indexedDB.open('Educator-originals',1);
+    request.onupgradeneeded=()=>request.result.createObjectStore('files');
+    request.onerror=()=>reject(request.error);
+    request.onsuccess=()=>resolve(request.result);
+  }).catch(err=>{fileDatabase=null;throw err});
+  return fileDatabase;
+}
+async function localFile(uid,token,blob){
+  const db=await database();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction('files',blob?'readwrite':'readonly');
+    const store=tx.objectStore('files'), key=[uid,token];
+    const op=blob ? store.put(blob,key) : store.get(key);
+    tx.oncomplete=()=>resolve(op.result);
+    tx.onabort=()=>reject(Error('Не вдалося відкрити локальне сховище. Перевірте вільне місце.'));
+  });
+}
+async function loadOriginal(meta){
+  if(meta.storage!=='local')return originalBlob(meta);
+  const blob=await localFile(user.uid,meta.token);
+  if(!blob || blob.size!==meta.size)throw Error('Оригінал понад 850 КБ зберігається на пристрої завантаження. Відновіть резервну копію або прикріпіть файл у редакторі.');
+  return blob.slice(0,blob.size,formats[meta.ext]);
+}
+async function noteAttachment(file){
+  const ext=extension(file),mime=file.type||formats[ext];
+  const packed=file.size>LOCAL_LIMIT
+    ? {meta:{token:id(),ext,name:file.name,size:file.size,parts:0,storage:'local'},chunks:[]}
+    : await packFile(file);
+  Object.assign(packed.meta,{mime,fileName:file.name,fileType:mime});
+  return {...packed,source:file};
+}
+const textCache=new Map();
+async function fileText(meta,report=()=>{},source){
+  const key=meta.token;
+  if(textCache.has(key))return textCache.get(key);
+  const owner=user.uid;
+  const file=source||new File([await loadOriginal(meta)],meta.name,{type:formats[meta.ext]});
+  const text=await extract(file,report,'note');
+  if(user?.uid===owner && text.length<2000000){
+    if(textCache.size>=20)textCache.delete(textCache.keys().next().value);
+    textCache.set(key,text);
+  }
+  return text;
+}
+function cleanText(text){
+  return text.replace(/\r\n?/g,'\n').replace(/\u00ad/g,'')
+    .replace(/[ \t]+\n/g,'\n').replace(/\n[ \t]*\n(?:[ \t]*\n)+/g,'\n\n').trim();
+}
+icons.FileText='<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/>';
+const convertButton=(noteId='')=>btn('convert:'+noteId,icon('FileText',19)+'Переформатувати у текст','soft');
+function editorAttachment(f,meta,mode){
+  f.meta=meta;
+  const slot=f.querySelector('.attachment');
+  slot.innerHTML=`<div class="row wrap"><strong>${esc(meta.name)}</strong>${convertButton()}</div>
+    <small>${meta.storage==='local'?'Понад 850 КБ. Оригінал залишиться в цьому браузері. Для перенесення експортуйте копію.':'Оригінал зберігається разом із конспектом.'}</small>
+    <label class="row"><input type="checkbox" data-text-mode ${mode==='text'?'checked':''}>Відкривати як текст, зберігши оригінал</label>
+    <small role="status"></small>`;
+  const toggle=slot.querySelector('[data-text-mode]');
+  toggle.onchange=()=>{f.elements.body.required=toggle.checked};
+  toggle.onchange();
+}
+async function convertNote(button,note){
+  if(note)edit('n',note);
+  const f=dialog.querySelector('form');
+  if(!f?.meta)return;
+  const field=f.elements.body, status=f.querySelector('.attachment [role=status]');
+  const report=message=>status.textContent=message;
+  const controls=f.querySelectorAll('button,input[type=file],[data-text-mode]');
+  controls.forEach(el=>el.disabled=true);
+  field.readOnly=true;
+  report('Витягуємо текст…');
+  try{
+    const text=checkLength(cleanText(await fileText(f.meta,report,f.attachment?.source)));
+    if(!dialog.open||!f.isConnected)return;
+    if(!text)throw Error('У файлі немає текстового шару. Для сканів потрібне розпізнавання тексту.');
+    if(field.value.trim() && field.value.trim()!==text && !confirm('Замінити поточний текст у редакторі? Оригінальний файл залишиться доступним.')){
+      report('Текст залишено без змін.');return;
+    }
+    field.value=text;
+    f.querySelector('[data-text-mode]').checked=true;
+    field.required=true;
+    report('Текст готовий до редагування. Щоб застосувати зміни, натисніть «Зберегти».');
+    field.focus();field.setSelectionRange(0,0);field.scrollTop=0;
+  }catch(e){report(e.message||'Не вдалося отримати текст. Оригінал залишився без змін.')}
+  finally{field.readOnly=false;controls.forEach(el=>el.disabled=false)}
+}
+
+
+// DOCX відображається із власними стилями в ізольованому документі.
+async function renderWord(blob,view){
+  await zipLibrary();
+  const word=await cdn('docx-preview@0.3.6/dist/docx-preview.min.js','docx');
+  const frame=document.createElement('iframe');
+  frame.title='Документ Word';
+  frame.setAttribute('sandbox','allow-same-origin');
+  const ready=new Promise(resolve=>frame.onload=resolve);
+  frame.srcdoc=`<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:"><style>body{margin:0}.docx-wrapper{padding:12px!important;align-items:flex-start!important}.docx-wrapper>section{margin-inline:auto}</style></head><body></body></html>`;
+  if(!view.isConnected)return;
+  view.replaceChildren(frame);
+  await ready;
+  if(!frame.isConnected)return;
+  const doc=frame.contentDocument;
+  await word.renderAsync(await blob.arrayBuffer(),doc.body,doc.head,{
+    inWrapper:true,breakPages:true,ignoreWidth:false,ignoreHeight:false,useBase64URL:true,
+    renderHeaders:true,renderFooters:true,renderFootnotes:true,renderAltChunks:false
+  });
+  const fit=()=>{
+    const page=doc.querySelector('section.docx');
+    if(page)doc.body.style.zoom=Math.min(1,frame.clientWidth/(page.offsetWidth+28));
+  };
+  fit();
+  frame.contentWindow.addEventListener('resize',fit);
+}
+const allXml=(el,tag)=>el?Array.from(el.getElementsByTagNameNS('*',tag)):[];
+const firstXml=(el,tag)=>allXml(el,tag)[0];
+const attrNum=(el,key,def=0)=>Number(el?.getAttribute(key)||def);
+const xmlColor=(el,fallback)=>{
+  const hex=firstXml(el,'srgbClr')?.getAttribute('val');
+  return /^[0-9a-f]{6}$/i.test(hex)?'#'+hex:fallback;
+};
+async function slideLayout(zip,path,xml,size){
+  const tree=firstXml(xml,'spTree');
+  if(!tree)return '';
+  const rel=zip.file(path.replace('slides/','slides/_rels/')+'.rels');
+  const rels=rel?allXml(new DOMParser().parseFromString(await rel.async('string'),'application/xml'),'Relationship'):[];
+  const background=xmlColor(firstXml(xml,'bg'),'#ffffff');
+  const parts=[];
+  for(const shape of Array.from(tree.children)){
+    const xfrm=firstXml(shape,'xfrm'),off=firstXml(xfrm,'off'),ext=firstXml(xfrm,'ext');
+    const title=['title','ctrTitle'].includes(firstXml(shape,'ph')?.getAttribute('type'));
+    const x=attrNum(off,'x',size.w*.06),y=attrNum(off,'y',size.h*(title?.05:.24));
+    const w=attrNum(ext,'cx',size.w*.88),h=attrNum(ext,'cy',size.h*(title?.18:.7));
+    const box=`left:${x*100/size.w}%;top:${y*100/size.h}%;width:${w*100/size.w}%;height:${h*100/size.h}%;transform:rotate(${attrNum(xfrm,'rot')/60000}deg)`;
+    if(shape.localName==='pic'){
+      const ref=firstXml(shape,'blip')?.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','embed');
+      const target=rels.find(r=>r.getAttribute('Id')===ref)?.getAttribute('Target');
+      if(!target || !/^\.\.\/media\/[^/]+\.(png|jpe?g|gif|webp)$/i.test(target))continue;
+      const image=zip.file(target.replace('../','ppt/'));
+      if(image)parts.push(`<img style="${box}" alt="" src="data:image/${target.split('.').pop().toLowerCase().replace('jpg','jpeg')};base64,${await image.async('base64')}">`);
+      continue;
+    }
+    const table=firstXml(shape,'tbl');
+    if(table){
+      const rows=allXml(table,'tr').map(tr=>'<tr>'+allXml(tr,'tc').map(tc=>'<td>'+esc(allXml(tc,'t').map(t=>t.textContent).join(' '))+'</td>').join('')+'</tr>').join('');
+      parts.push(`<div style="${box}"><table>${rows}</table></div>`);
+      continue;
+    }
+    if(shape.localName!=='sp')continue;
+    const fill=xmlColor(firstXml(firstXml(shape,'spPr'),'solidFill'),'transparent');
+    const paras=allXml(shape,'p').map(p=>{
+      const align=({ctr:'center',r:'right',just:'justify'})[firstXml(p,'pPr')?.getAttribute('algn')]||'left';
+      const runs=allXml(p,'t').map(t=>{
+        const props=firstXml(t.parentElement,'rPr');
+        const font=attrNum(props,'sz',title?3000:1700)*12700/size.w;
+        return `<span style="font-size:${font}cqw;color:${xmlColor(props,'inherit')};font-weight:${title||props?.getAttribute('b')==='1'?700:400};font-style:${props?.getAttribute('i')==='1'?'italic':'normal'}">${esc(t.textContent)}</span>`;
+      }).join('');
+      return `<div style="text-align:${align}">${firstXml(p,'buChar')?'• ':''}${runs}</div>`;
+    }).join('');
+    if(paras||fill!=='transparent')parts.push(`<div style="${box};background:${fill}">${paras}</div>`);
+  }
+  if(!parts.length)return '';
+  return `<div class="ppt" style="aspect-ratio:${size.w}/${size.h};background:${background}">${parts.join('')}</div>`;
+}
+
+async function presentation(file,layout=false) {
   const JSZip = await zipLibrary();
   const zip = await JSZip.loadAsync(await file.arrayBuffer());
   const paths = Object.keys(zip.files).filter(p=>/^ppt\/slides\/slide\d+\.xml$/i.test(p))
     .sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
   if (!paths.length) throw Error('Файл не містить слайдів.');
   const slides=[];
+  const info=zip.file('ppt/presentation.xml');
+  const dims=layout&&info?firstXml(new DOMParser().parseFromString(await info.async('string'),'application/xml'),'sldSz'):null;
+  const size={w:attrNum(dims,'cx',12192000),h:attrNum(dims,'cy',6858000)};
   for (const path of paths) {
     const xml = new DOMParser().parseFromString(await zip.file(path).async('string'),'application/xml');
     if (xml.querySelector('parsererror')) throw Error('Не вдалося прочитати слайд.');
     const nodes=(el,tag)=>Array.from(el.getElementsByTagNameNS('*',tag));
     const lines=nodes(xml,'p').map(p=>nodes(p,'t').map(t=>t.textContent).join('').trim()).filter(Boolean);
     if (!lines.length) lines.push(...nodes(xml,'t').map(t=>t.textContent).filter(Boolean));
+    if(layout)lines.layout=()=>slideLayout(zip,path,xml,size);
     slides.push(lines);
   }
   return slides;
@@ -1865,12 +2084,12 @@ async function presentation(file) {
 async function extract(file, report, target) {
   const ext=extension(file);
   if (!file.size || !Object.hasOwn(formats,ext)) throw Error('Файл порожній або формат не підтримується.');
-  if (ext==='pdf') return readPdf(file,report,target==='bank');
+  if (ext==='pdf') return readPdf(file,report,target==='bank'||target==='note');
   if (ext==='pptx') return (await presentation(file)).map(s=>s.join('\n')).join('\n\n');
   if (ext==='docx') {
     const mammoth=await loadMammoth();
     const {value}=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
-    return target==='body' ? value : value.replace(/\n\n/g,'\n');
+    return target==='body'||target==='note' ? value : value.replace(/\n\n/g,'\n');
   }
   return file.text();
 }
@@ -1894,8 +2113,12 @@ function originalBlob(meta) {
 }
 function viewer(x) {
   if (!x.file) return `<article>${esc(x.body)}</article>`;
-  return `<div class="original" data-original="${esc(x.id)}"></div>
-    ${x.body ? '<details><summary>Текст конспекту</summary><article>'+esc(x.body)+'</article></details>' : ''}`;
+  const original=`<div class="original" data-original="${esc(x.id)}"></div>`;
+  if(x.k!=='n')return original;
+  const tools=`<div class="row wrap fileActions">${convertButton(x.id)}${page==='read' && !dialog.open?editBtn(x):''}</div>`;
+  if(x.mode==='text')return tools+`<article>${esc(x.body)}</article>`+btn('original:'+x.id,'Переглянути оригінал','soft');
+  return tools+original+(x.body?'<details><summary>Нотатки</summary><article>'+esc(x.body)+'</article></details>':'');
+
 }
 const liveURLs = new Map();
 function cleanURLs(){
@@ -1909,19 +2132,25 @@ async function mountOriginal(host) {
   if(!x?.file) return;
   const meta=x.file;
   try {
-    const blob=originalBlob(meta), url=URL.createObjectURL(blob);
+    host.textContent='Відкриваємо оригінал…';
+    const blob=await loadOriginal(meta);
+    if(!host.isConnected || (dialog.contains(host)&&!dialog.open))return;
+    const url=URL.createObjectURL(blob);
     liveURLs.set(host,url);
     host.innerHTML=`<div class="row wrap"><small class="clip">${esc(meta.name)}</small><a class="soft" download="${esc(meta.name)}" href="${url}">Завантажити</a>
       ${meta.ext==='pdf' ? '<a class="link" target="_blank" rel="noopener" href="'+url+'">Відкрити у вкладці</a>' : ''}</div><div class="document">Завантаження…</div>`;
     const view=host.lastElementChild;
     if(meta.ext==='pdf') view.innerHTML=`<iframe src="${url}" title="Документ PDF"></iframe>`;
     else if(meta.ext==='pptx'){
-      const slides=await presentation(blob);
+      const slides=await presentation(blob,true);
       let pos=0;
-      function paint(){
+      async function paint(){
         const [title,...lines]=slides[pos];
+        const current=pos;
+        const layout=await slides[current].layout().catch(()=>'');
+        if(current!==pos)return;
         view.innerHTML=`<div class="slide"><small>Слайд ${pos+1} з ${slides.length}</small>
-          <h2>${esc(title || 'Слайд без тексту')}</h2>${lines.map(t=>'<p>'+esc(t)+'</p>').join('')}</div>
+          ${layout || '<h2>'+esc(title || 'Слайд без тексту')+'</h2>'+lines.map(t=>'<p>'+esc(t)+'</p>').join('')}</div>
           <div class="row between wrap"><button type="button" class="soft" ${pos?'':'disabled'}>Попередній слайд</button>
           <button type="button" class="soft" ${pos+1<slides.length?'':'disabled'}>Наступний слайд</button></div>`;
         const [prev,nextSlide]=view.querySelectorAll('button');
@@ -1930,6 +2159,9 @@ async function mountOriginal(host) {
       }
       paint();
     } else if(meta.ext==='docx'||meta.ext==='md'){
+      if(meta.ext==='docx'){
+        try {await renderWord(blob,view);return} catch { /* Резервне HTML-відображення через Mammoth. */ }
+      }
       const safe=await cdn('dompurify@3.3.1/dist/purify.min.js','DOMPurify');
       let html;
       if(meta.ext==='docx'){
@@ -2033,6 +2265,7 @@ async function initializeCloud() {
   api.onAuthStateChanged(auth, changeAccount);
 }
 function changeAccount(account) {
+  textCache.clear();
   if (!account && !user) return;
   if (user) sessionStorage.removeItem(keyName());
   unsubscribe?.();
@@ -2071,22 +2304,62 @@ function changeAccount(account) {
   });
 }
 function search() {
-  modal('Пошук', '<input id="query" placeholder="Назва, термін або фрагмент тексту…"><div id="matches"></div>');
+  modal('Пошук','<input id="query" placeholder="Назва, термін або фрагмент тексту…"><small id="searchState" role="status"></small><div id="matches"></div>');
   let q = $('#query');
   q.focus();
-  q.oninput = () => {
-    $('#matches').innerHTML = data.filter(x => Object.hasOwn(types,x.k) && x.space === space && [x.title, x.body, JSON.stringify(x.qs)].join(' ').toLowerCase().includes(q.value.trim().toLowerCase())).map(entry).join('') || blank('Нічого не знайдено');
+  let seq=0;
+  q.oninput=async()=>{
+    const request=++seq, term=q.value.trim().toLowerCase(), result=$('#matches'), info=$('#searchState');
+    const current=()=>request===seq && dialog.open && q.isConnected;
+    const matches=[],pending=[];
+    for(const x of data){
+      if(!Object.hasOwn(types,x.k)||x.space!==space)continue;
+      if([x.title,x.file?.name,x.body,JSON.stringify(x.qs)].join(' ').toLowerCase().includes(term))matches.push(x);
+      else if(x.k==='n'&&x.file&&x.mode!=='text')pending.push(x);
+    }
+    const paint=()=>result.innerHTML=matches.map(entry).join('')||blank(info.textContent?'Шукаємо…':'Нічого не знайдено');
+    info.textContent=pending.length?'Пошук у файлах…':'';
+    paint();
+    if(!pending.length)return;
+    await new Promise(resolve=>setTimeout(resolve,240));
+    let skipped=0;
+    for(const x of pending){
+      if(!current())return;
+      try{
+        const text=await fileText(x.file);
+        if(!current())return;
+        if(text.toLowerCase().includes(term)){matches.push(x);paint()}
+      }catch{skipped++}
+    }
+    if(!current())return;
+    info.textContent='';
+    paint();
+    if(skipped)info.textContent='Не вдалося прочитати файлів — '+skipped;
   };
+
+
   q.oninput();
 }
 // Резервна копія всіх просторів
-function download() {
+async function download() {
+  const owner=user.uid, snapshot=data, savedSpaces=spaces;
+  const localFiles=[],missing=[];
+  for(const x of snapshot){
+    if(x.file?.storage!=='local')continue;
+    try{
+      const blob=await loadOriginal(x.file);
+      const packed=await packFile(new File([blob],x.file.name));
+      localFiles.push({token:x.file.token,parts:packed.chunks.map(c=>c.bytes)});
+    }catch{missing.push(x.file.name)}
+    if(user?.uid!==owner)return;
+  }
+  if(missing.length && !confirm('Відсутні локальні оригінали: '+missing.join(', ')+'. Експортувати решту матеріалів?'))return;
   let a = document.createElement('a');
   a.download = 'educator-' + day() + '.json';
   a.href = URL.createObjectURL(new Blob([JSON.stringify({
     version: 1,
-    spaces,
-    items: data.map(({
+    spaces:savedSpaces,localFiles,
+    items: snapshot.map(({
       user_id,
       ...o
     }) => o)
@@ -2096,11 +2369,12 @@ function download() {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1500);
 }
-function restore(raw) {
+async function restore(raw) {
+  const owner=user.uid;
   let {
     version,
     spaces: archived = [],
-    items
+    items,localFiles=[]
   } = JSON.parse(raw);
   if (version !== 1 || !Array.isArray(items) || new Set(items.map(x => x.id)).size !== items.length) throw Error();
   if (!Array.isArray(archived)) throw Error();
@@ -2122,6 +2396,16 @@ function restore(raw) {
     if (x.date && !(typeof x.date === 'string' && /^\d{4}-\d\d-\d\d$/.test(x.date))) throw Error();
   }
   let fresh = items.filter(x => !get(x.id));
+  if(!Array.isArray(localFiles))throw Error();
+  for(const {token,parts} of localFiles){
+    const note=items.find(x=>x.k==='n' && x.file?.storage==='local' && x.file.token===token);
+    if(!note || !Array.isArray(parts))throw Error();
+    const meta=note.file;
+    const blob=new Blob(parts.map(s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))),{type:formats[meta.ext]});
+    if(blob.size!==meta.size)throw Error();
+    if(!await localFile(owner,token))await localFile(owner,token,blob);
+    if(user?.uid!==owner)return;
+  }
   const empty = !data.length && spaces.length===1 && spaces[0].id===0 && spaces[0].name==='Університет';
   const next = mergeSpaces(empty && archived.length ? archived : [...spaces,...archived],fresh);
   if (save(fresh, [], true, next)) {
@@ -2141,7 +2425,7 @@ document.onchange = async e => {
     let uid = user?.uid;
     try {
       let raw = await el.files[0].text();
-      if (uid === user?.uid) restore(raw);
+      if (uid === user?.uid) await restore(raw);
     } catch {
       toast('Некоректна резервна копія Educator.');
     }
@@ -2161,7 +2445,8 @@ document.onclick = async e => {
     x = get(v);
   if (!user && !['login', 'register', 'reset', 'close'].includes(a)) return;
   switch (a) {
-    case 'original': return x && modal(x.title,viewer(x));
+    case 'convert':return convertNote(b,x);
+    case 'original':return x && modal(x.title,viewer({...x,mode:'original'}));
     case 'exam': return exam(v);
     case 'resetProgress': return clearProgress(v);
     case 'geminiHelp': return geminiHelp();
